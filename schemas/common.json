@@ -550,6 +550,37 @@
         },
         "active": { "type": "boolean" }
       }
+    },
+    "LloydsCoverholderExtension": {
+      "type": "object",
+      "description": "Populated only where an entity (Broker or UMA) is a Lloyd's coverholder or Open Market Correspondent.",
+      "additionalProperties": false,
+      "properties": {
+        "coverholderStatus": {
+          "type": "string",
+          "enum": ["approved", "pending", "suspended", "withdrawn"]
+        },
+        "atlasReference": { "type": "string" },
+        "sponsoringLloydsBroker": { "type": "string" },
+        "sponsoringManagingAgents": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "syndicates": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "classesOfBusinessApproved": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "territoriesApproved": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CountryCode" }
+        },
+        "coverholderUndertakingSignedDate": { "$ref": "#/$defs/IsoDate" },
+        "lastAnnualComplianceDate": { "$ref": "#/$defs/IsoDate" }
+      }
     }
   }
 }
