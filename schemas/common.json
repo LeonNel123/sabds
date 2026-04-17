@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sabds.org/v0.1/common.json",
+  "title": "SABDS Common Types",
+  "description": "Shared type definitions used across SABDS schemas. Reference these via $ref rather than redefining.",
+  "$defs": {
+    "SabdsUrn": {
+      "type": "string",
+      "description": "A SABDS URN identifier. Format: urn:sabds:{entityType}:{country}:{scheme}:{id}",
+      "pattern": "^urn:sabds:(broker|person|insurer|uma|appointment|binder|credential):.+$",
+      "examples": [
+        "urn:sabds:broker:ZA:fsp:12345",
+        "urn:sabds:insurer:ZA:fsp:3416",
+        "urn:sabds:credential:018f0a12-7d4e-7c3a-b1e2-4a5f6c7d8e9f"
+      ]
+    },
+    "Did": {
+      "type": "string",
+      "description": "W3C Decentralized Identifier. SABDS requires did:web for institutional entities; did:key permitted for natural persons.",
+      "pattern": "^did:(web|key):.+$",
+      "examples": [
+        "did:web:broker.example.co.za",
+        "did:key:z6MkpTHR8VNsBxYAAWHut2Geadd9jSwuBV8xRoAnwWsdvktH"
+      ]
+    },
+    "FspNumber": {
+      "type": "string",
+      "description": "FSCA-issued Financial Services Provider number. Numeric, issued sequentially.",
+      "pattern": "^[0-9]{1,8}$",
+      "examples": ["3416", "12345", "45678"]
+    },
+    "CountryCode": {
+      "type": "string",
+      "description": "ISO 3166-1 alpha-2 country code.",
+      "pattern": "^[A-Z]{2}$",
+      "examples": ["ZA", "GB", "US"]
+    },
+    "IsoDate": {
+      "type": "string",
+      "description": "ISO 8601 date (YYYY-MM-DD). No time component.",
+      "format": "date",
+      "examples": ["2026-04-17"]
+    },
+    "IsoDateTime": {
+      "type": "string",
+      "description": "ISO 8601 date-time in UTC. Must end with Z.",
+      "format": "date-time",
+      "pattern": "Z$",
+      "examples": ["2026-04-17T14:30:00Z"]
+    },
+    "ZarAmountCents": {
+      "type": "integer",
+      "description": "ZAR amount in cents. Integer only. R1,000,000 is represented as 100000000.",
+      "minimum": 0,
+      "examples": [100000000, 500000000]
+    },
+    "DocumentHash": {
+      "type": "object",
+      "description": "Reference to an off-schema document by content hash. SABDS never embeds documents; it references them.",
+      "required": ["algorithm", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "enum": ["sha-256", "sha-384", "sha-512"],
+          "description": "Hash algorithm. SHA-256 is the default."
+        },
+        "value": {
+          "type": "string",
+          "description": "Hex-encoded digest.",
+          "pattern": "^[a-f0-9]+$"
+        },
+        "retrievalUri": {
+          "type": "string",
+          "format": "uri",
+          "description": "Optional URI where the document can be retrieved by authorised parties. Not required to be publicly accessible."
+        }
+      }
+    },
+    "FspCategory": {
+      "type": "string",
+      "description": "FSCA FSP licence category per FAIS.",
+      "enum": ["I", "II", "IIA", "III", "IV"]
+    },
+    "FspLicenceStatus": {
+      "type": "string",
+      "description": "Current status of the FSP licence.",
+      "enum": ["active", "suspended", "withdrawn", "lapsed", "voluntarily-withdrawn"]
+    },
+    "LegalEntityType": {
+      "type": "string",
+      "description": "Type of legal entity under South African company law.",
+      "enum": [
+        "private-company",
+        "public-company",
+        "close-corporation",
+        "incorporated",
+        "sole-proprietor",
+        "partnership",
+        "trust",
+        "external-company",
+        "other"
+      ]
+    },
+    "Address": {
+      "type": "object",
+      "description": "A postal or physical address.",
+      "required": ["countryCode"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["physical", "postal", "registered-office"],
+          "description": "Role this address plays for the entity."
+        },
+        "line1": { "type": "string" },
+        "line2": { "type": "string" },
+        "line3": { "type": "string" },
+        "suburb": { "type": "string" },
+        "city": { "type": "string" },
+        "province": { "type": "string" },
+        "postalCode": { "type": "string" },
+        "countryCode": { "$ref": "#/$defs/CountryCode" }
+      }
+    },
+    "ContactDetails": {
+      "type": "object",
+      "description": "Contact details for an entity.",
+      "additionalProperties": false,
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "phoneE164": {
+          "type": "string",
+          "description": "Phone number in E.164 format.",
+          "pattern": "^\\+[1-9][0-9]{1,14}$",
+          "examples": ["+27115550123"]
+        },
+        "website": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "PartyReference": {
+      "type": "object",
+      "description": "A reference to another SABDS entity, used when one entity points to another.",
+      "required": ["urn"],
+      "additionalProperties": false,
+      "properties": {
+        "urn": { "$ref": "#/$defs/SabdsUrn" },
+        "did": { "$ref": "#/$defs/Did" },
+        "displayName": {
+          "type": "string",
+          "description": "Human-readable name at the point of reference. Informational only; the URN is authoritative."
+        }
+      }
+    },
+    "CredentialReference": {
+      "type": "object",
+      "description": "A pointer to a VC that backs a claim in a SABDS document. Supporting evidence.",
+      "required": ["credentialUrn", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "credentialUrn": { "$ref": "#/$defs/SabdsUrn" },
+        "type": {
+          "type": "string",
+          "description": "SABDS credential type identifier, e.g. 'sabds:PiCoverCredential'."
+        },
+        "issuer": { "$ref": "#/$defs/Did" },
+        "issuedAt": { "$ref": "#/$defs/IsoDateTime" },
+        "expiresAt": { "$ref": "#/$defs/IsoDateTime" },
+        "retrievalUri": {
+          "type": "string",
+          "format": "uri",
+          "description": "Where to fetch the actual SD-JWT VC for verification."
+        }
+      }
+    }
+  }
+}

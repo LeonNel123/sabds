@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sabds.org/v0.1/binder.json",
+  "title": "SABDS Binder",
+  "description": "A binder agreement granting delegated authority from an insurer to a binder holder (UMA or non-mandated intermediary) to perform one or more regulated binder functions. Governed by sections 48A/49A of the Insurance Acts and the Insurance Regulations Parts 5 & 6 (2017).",
+  "type": "object",
+  "required": [
+    "urn",
+    "insurerUrn",
+    "holderUrn",
+    "holderKind",
+    "functionsGranted",
+    "effectiveDate",
+    "status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "urn": {
+      "$ref": "./common.json#/$defs/SabdsUrn",
+      "description": "Format: urn:sabds:binder:{insurerFsp}:{holderFsp}:{yyyymmdd}"
+    },
+    "schemaVersion": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "recordMetadata": {
+      "type": "object",
+      "required": ["createdAt", "updatedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "createdAt": { "$ref": "./common.json#/$defs/IsoDateTime" },
+        "updatedAt": { "$ref": "./common.json#/$defs/IsoDateTime" },
+        "sourceSystem": { "type": "string" }
+      }
+    },
+    "insurerUrn": {
+      "$ref": "./common.json#/$defs/SabdsUrn",
+      "description": "The insurer granting the binder."
+    },
+    "holderUrn": {
+      "$ref": "./common.json#/$defs/SabdsUrn",
+      "description": "The UMA or non-mandated intermediary receiving the binder."
+    },
+    "holderKind": {
+      "type": "string",
+      "description": "Per Binder Regulations, only UMAs and non-mandated intermediaries may hold binders. An insurance broker that is also a mandated intermediary for its clients cannot be associated with a UMA/intermediary holding a binder that covers the same business.",
+      "enum": ["underwriting-manager", "non-mandated-intermediary"]
+    },
+    "functionsGranted": {
+      "type": "array",
+      "description": "The specific binder functions the holder is authorised to perform. At minimum one must be granted.",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "enter-into-policies",
+          "vary-or-renew-policies",
+          "determine-wording",
+          "determine-benefits",
+          "determine-premiums",
+          "determine-excesses-deductibles",
+          "settle-claims"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "classesOfBusiness": {
+          "type": "array",
+          "description": "Classes of business the binder covers. Using Insurance Act class codes where possible.",
+          "items": {
+            "type": "object",
+            "required": ["classCode"],
+            "additionalProperties": false,
+            "properties": {
+              "classCode": {
+                "type": "string",
+                "description": "Insurance Act class-of-business code.",
+                "examples": ["motor", "fire", "liability", "engineering", "marine", "miscellaneous"]
+              },
+              "subClass": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "monetaryLimitsPerClass": {
+          "type": "array",
+          "description": "Maximum sum insured or limit of liability per class per risk the holder can bind without referring up.",
+          "items": {
+            "type": "object",
+            "required": ["classCode", "maxSumInsuredCents"],
+            "additionalProperties": false,
+            "properties": {
+              "classCode": { "type": "string" },
+              "maxSumInsuredCents": { "$ref": "./common.json#/$defs/ZarAmountCents" },
+              "maxAggregateAnnualCents": { "$ref": "./common.json#/$defs/ZarAmountCents" }
+            }
+          }
+        },
+        "geographicLimits": {
+          "type": "array",
+          "items": { "$ref": "./common.json#/$defs/CountryCode" },
+          "description": "Countries in which the binder holder may write business. Empty means SA only."
+        },
+        "currencyRestrictions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "ISO 4217 currency code.",
+            "pattern": "^[A-Z]{3}$"
+          }
+        }
+      }
+    },
+    "underwritingGuidelinesReference": {
+      "type": "object",
+      "description": "Reference to the underwriting guidelines document that governs what the holder may and may not bind. Document itself is not stored in SABDS — only the hash.",
+      "additionalProperties": false,
+      "properties": {
+        "documentHash": { "$ref": "./common.json#/$defs/DocumentHash" },
+        "version": { "type": "string" },
+        "effectiveDate": { "$ref": "./common.json#/$defs/IsoDate" }
+      }
+    },
+    "claimsAuthority": {
+      "type": "object",
+      "description": "If 'settle-claims' is in functionsGranted, details of the authority.",
+      "additionalProperties": false,
+      "properties": {
+        "maxSettlementPerClaimCents": { "$ref": "./common.json#/$defs/ZarAmountCents" },
+        "maxSettlementAggregateAnnualCents": { "$ref": "./common.json#/$defs/ZarAmountCents" },
+        "referUpThresholdCents": {
+          "$ref": "./common.json#/$defs/ZarAmountCents",
+          "description": "Claims at or above this amount must be referred to the insurer for approval."
+        }
+      }
+    },
+    "commercialTerms": {
+      "type": "object",
+      "description": "Existence and regulatory-compliance facts about commercial terms. Rates are out of scope per ADR-004.",
+      "additionalProperties": false,
+      "properties": {
+        "binderFeeStructureExists": { "type": "boolean" },
+        "profitShareArrangementExists": { "type": "boolean" },
+        "binderFeeCapComplianceAttested": {
+          "type": "boolean",
+          "description": "Attestation that the binder fee complies with the 2017 Insurance Regulations cap."
+        },
+        "capComplianceAttestationRef": {
+          "$ref": "./common.json#/$defs/CredentialReference"
+        }
+      }
+    },
+    "confidentialTermsCommitment": {
+      "type": ["object", "null"],
+      "default": null,
+      "additionalProperties": true,
+      "description": "Reserved for v2.x. Will carry a cryptographic commitment to the confidential commercial terms of this binder (binder fees, profit share, override arrangements) so receivers can verify regulatory-compliance facts — e.g. fee-cap compliance under the 2017 Insurance Regulations — without seeing the underlying rates. MUST be null or omitted in v1.x — no commitment scheme is yet standardised. v1.x validators MUST accept an arbitrary object here without rejecting it, so a v2.x-produced document remains parseable by a v1.x consumer. The concrete sub-schema will be pinned in v2.0 once a suitable ZK-friendly commitment scheme is adopted. See ADR-004."
+    },
+    "associationDisclosure": {
+      "type": "object",
+      "description": "The non-association rule from the Binder Regulations: an insurance broker (mandated intermediary) cannot be associated with a UMA or non-mandated intermediary that holds a binder covering the same business the broker writes. This section records the disclosure.",
+      "required": ["associationsDisclosed"],
+      "additionalProperties": false,
+      "properties": {
+        "associationsDisclosed": {
+          "type": "boolean",
+          "description": "True = associations (if any) have been formally disclosed to the insurer."
+        },
+        "associatedParties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["partyUrn", "natureOfAssociation"],
+            "additionalProperties": false,
+            "properties": {
+              "partyUrn": { "$ref": "./common.json#/$defs/SabdsUrn" },
+              "natureOfAssociation": {
+                "type": "string",
+                "enum": ["common-shareholding", "common-directorship", "common-beneficial-owner", "group-company", "other"]
+              },
+              "materialToThisBinder": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "fscaNotification": {
+      "type": "object",
+      "description": "Regulatory notifications related to this binder.",
+      "additionalProperties": false,
+      "properties": {
+        "thirtyDayNotificationRequired": { "type": "boolean" },
+        "thirtyDayNotificationDate": { "$ref": "./common.json#/$defs/IsoDate" },
+        "notificationReference": { "type": "string" }
+      }
+    },
+    "reviewFrequency": {
+      "type": "string",
+      "enum": ["annual", "semi-annual", "quarterly", "ad-hoc"],
+      "description": "Binders must be reviewed at least annually under the 2017 Regulations."
+    },
+    "lastReviewDate": { "$ref": "./common.json#/$defs/IsoDate" },
+    "nextReviewDate": { "$ref": "./common.json#/$defs/IsoDate" },
+    "effectiveDate": { "$ref": "./common.json#/$defs/IsoDate" },
+    "terminationDate": { "$ref": "./common.json#/$defs/IsoDate" },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "effective", "under-review", "suspended", "terminated", "expired"]
+    },
+    "signedAgreementReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "documentHash": { "$ref": "./common.json#/$defs/DocumentHash" },
+        "counterSignedDate": { "$ref": "./common.json#/$defs/IsoDate" }
+      }
+    },
+    "lloydsExtension": {
+      "type": "object",
+      "description": "Populated only if this binder is a Lloyd's binding authority.",
+      "additionalProperties": false,
+      "properties": {
+        "bindingAuthorityReference": { "type": "string" },
+        "sponsoringManagingAgent": { "type": "string" },
+        "syndicates": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "atlasReference": { "type": "string" }
+      }
+    }
+  }
+}
