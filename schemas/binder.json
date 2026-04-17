@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.sabds.org/v0.1/binder.json",
+  "$id": "https://schemas.sabds.org/v0.2/binder.json",
   "title": "SABDS Binder",
   "description": "A binder agreement granting delegated authority from an insurer to a binder holder (UMA or non-mandated intermediary) to perform one or more regulated binder functions. Governed by sections 48A/49A of the Insurance Acts and the Insurance Regulations Parts 5 & 6 (2017).",
   "type": "object",
@@ -21,9 +21,11 @@
     },
     "schemaVersion": {
       "type": "string",
-      "const": "0.1"
+      "const": "0.2"
     },
-    "recordMetadata": { "$ref": "./common.json#/$defs/RecordMetadata" },
+    "recordMetadata": {
+      "$ref": "./common.json#/$defs/RecordMetadata"
+    },
     "insurerUrn": {
       "$ref": "./common.json#/$defs/SabdsUrn",
       "description": "The insurer granting the binder."
@@ -35,7 +37,11 @@
     "holderKind": {
       "type": "string",
       "description": "Regulatory role of the binder holder per Insurance Regs Reg 6.2(1): an insurer may only have binder agreements with (a) a non-mandated intermediary, (b) an underwriting manager, or (c) an administrative FSP. SABDS entity-type (broker/uma/insurer) vs this binder role are orthogonal per ADR-006 — a broker entity typically plays the NMI role; a UMA entity typically plays the underwriting-manager role.",
-      "enum": ["underwriting-manager", "non-mandated-intermediary", "administrative-fsp"]
+      "enum": [
+        "underwriting-manager",
+        "non-mandated-intermediary",
+        "administrative-fsp"
+      ]
     },
     "functionsGranted": {
       "type": "array",
@@ -64,16 +70,29 @@
           "description": "Classes of business the binder covers. Using Insurance Act class codes where possible.",
           "items": {
             "type": "object",
-            "required": ["classCode"],
+            "required": [
+              "classCode"
+            ],
             "additionalProperties": false,
             "properties": {
               "classCode": {
                 "type": "string",
                 "description": "Insurance Act class-of-business code.",
-                "examples": ["motor", "fire", "liability", "engineering", "marine", "miscellaneous"]
+                "examples": [
+                  "motor",
+                  "fire",
+                  "liability",
+                  "engineering",
+                  "marine",
+                  "miscellaneous"
+                ]
               },
-              "subClass": { "type": "string" },
-              "description": { "type": "string" }
+              "subClass": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
             }
           }
         },
@@ -82,18 +101,29 @@
           "description": "Maximum sum insured or limit of liability per class per risk the holder can bind without referring up.",
           "items": {
             "type": "object",
-            "required": ["classCode", "maxSumInsuredCents"],
+            "required": [
+              "classCode",
+              "maxSumInsuredCents"
+            ],
             "additionalProperties": false,
             "properties": {
-              "classCode": { "type": "string" },
-              "maxSumInsuredCents": { "$ref": "./common.json#/$defs/ZarAmountCents" },
-              "maxAggregateAnnualCents": { "$ref": "./common.json#/$defs/ZarAmountCents" }
+              "classCode": {
+                "type": "string"
+              },
+              "maxSumInsuredCents": {
+                "$ref": "./common.json#/$defs/ZarAmountCents"
+              },
+              "maxAggregateAnnualCents": {
+                "$ref": "./common.json#/$defs/ZarAmountCents"
+              }
             }
           }
         },
         "geographicLimits": {
           "type": "array",
-          "items": { "$ref": "./common.json#/$defs/CountryCode" },
+          "items": {
+            "$ref": "./common.json#/$defs/CountryCode"
+          },
           "description": "Countries in which the binder holder may write business. Empty means SA only."
         },
         "currencyRestrictions": {
@@ -111,9 +141,15 @@
       "description": "Reference to the underwriting guidelines document that governs what the holder may and may not bind. Document itself is not stored in SABDS — only the hash.",
       "additionalProperties": false,
       "properties": {
-        "documentHash": { "$ref": "./common.json#/$defs/DocumentHash" },
-        "version": { "type": "string" },
-        "effectiveDate": { "$ref": "./common.json#/$defs/IsoDate" }
+        "documentHash": {
+          "$ref": "./common.json#/$defs/DocumentHash"
+        },
+        "version": {
+          "type": "string"
+        },
+        "effectiveDate": {
+          "$ref": "./common.json#/$defs/IsoDate"
+        }
       }
     },
     "claimsAuthority": {
@@ -121,8 +157,12 @@
       "description": "If 'settle-claims' is in functionsGranted, details of the authority.",
       "additionalProperties": false,
       "properties": {
-        "maxSettlementPerClaimCents": { "$ref": "./common.json#/$defs/ZarAmountCents" },
-        "maxSettlementAggregateAnnualCents": { "$ref": "./common.json#/$defs/ZarAmountCents" },
+        "maxSettlementPerClaimCents": {
+          "$ref": "./common.json#/$defs/ZarAmountCents"
+        },
+        "maxSettlementAggregateAnnualCents": {
+          "$ref": "./common.json#/$defs/ZarAmountCents"
+        },
         "referUpThresholdCents": {
           "$ref": "./common.json#/$defs/ZarAmountCents",
           "description": "Claims at or above this amount must be referred to the insurer for approval."
@@ -134,7 +174,9 @@
       "description": "Existence and regulatory-compliance facts about commercial terms. Rates are out of scope per ADR-004.",
       "additionalProperties": false,
       "properties": {
-        "binderFeeStructureExists": { "type": "boolean" },
+        "binderFeeStructureExists": {
+          "type": "boolean"
+        },
         "profitShareArrangementExists": {
           "type": "boolean",
           "description": "Per Insurance Regs Reg 6.4(3)/(4) read with Reg 3.22: profit-participation arrangements are permitted for UMAs and administrative FSPs and prohibited for non-mandated intermediaries (absent the narrow cell-structure carve-out). When holderKind is 'non-mandated-intermediary', this field must not be true — enforced by the top-level conditional."
@@ -153,7 +195,10 @@
       }
     },
     "confidentialTermsCommitment": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "default": null,
       "additionalProperties": true,
       "description": "Reserved for v2.x. Will carry a cryptographic commitment to the confidential commercial terms of this binder (binder fees, profit share, override arrangements) so receivers can verify regulatory-compliance facts — e.g. fee-cap compliance under the 2017 Insurance Regulations — without seeing the underlying rates. MUST be null or omitted in v1.x — no commitment scheme is yet standardised. v1.x validators MUST accept an arbitrary object here without rejecting it, so a v2.x-produced document remains parseable by a v1.x consumer. The concrete sub-schema will be pinned in v2.0 once a suitable ZK-friendly commitment scheme is adopted. See ADR-004."
@@ -161,7 +206,10 @@
     "associationDisclosure": {
       "type": "object",
       "description": "Per Insurance Regs Reg 6.2(2) (NMI-as-binder-holder) and Reg 6.2(3) (UMA-as-binder-holder): the regulation PROHIBITS conducting business with an associate in relation to the same policy or policies of an insurer. Disclosure of associations here is evidentiary of the substantive prohibition — disclosure alone does not satisfy the regulation. sameBusinessAssociationExists MUST be false absent a Reg 6.5 exemption from the Authority.",
-      "required": ["associationsDisclosed", "sameBusinessAssociationExists"],
+      "required": [
+        "associationsDisclosed",
+        "sameBusinessAssociationExists"
+      ],
       "additionalProperties": false,
       "properties": {
         "associationsDisclosed": {
@@ -176,10 +224,15 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["partyUrn", "natureOfAssociation"],
+            "required": [
+              "partyUrn",
+              "natureOfAssociation"
+            ],
             "additionalProperties": false,
             "properties": {
-              "partyUrn": { "$ref": "./common.json#/$defs/SabdsUrn" },
+              "partyUrn": {
+                "$ref": "./common.json#/$defs/SabdsUrn"
+              },
               "natureOfAssociation": {
                 "type": "string",
                 "enum": [
@@ -191,7 +244,9 @@
                   "other"
                 ]
               },
-              "materialToThisBinder": { "type": "boolean" },
+              "materialToThisBinder": {
+                "type": "boolean"
+              },
               "reg65ExemptionReference": {
                 "type": "string",
                 "description": "Authority reference for a Reg 6.5 exemption, if granted in respect of this overlap."
@@ -206,9 +261,15 @@
       "description": "Per Insurance Regs Reg 6.6(1): the insurer must notify the Authority in writing and in the format determined by the Authority of the proposed binder agreement AT LEAST 30 DAYS BEFORE ENTERING INTO IT. This is a pre-entry obligation (not post-approval). Phase 0 §10.1 corrected the earlier mis-labelling.",
       "additionalProperties": false,
       "properties": {
-        "notificationRequired": { "type": "boolean" },
-        "notificationDate": { "$ref": "./common.json#/$defs/IsoDate" },
-        "notificationReference": { "type": "string" }
+        "notificationRequired": {
+          "type": "boolean"
+        },
+        "notificationDate": {
+          "$ref": "./common.json#/$defs/IsoDate"
+        },
+        "notificationReference": {
+          "type": "string"
+        }
       }
     },
     "fscaPreTerminationNotification": {
@@ -216,9 +277,15 @@
       "description": "Per Insurance Regs Reg 6.6 (second limb): at least 60 days before the termination period expires, the insurer must inform the Authority in writing.",
       "additionalProperties": false,
       "properties": {
-        "notificationRequired": { "type": "boolean" },
-        "notificationDate": { "$ref": "./common.json#/$defs/IsoDate" },
-        "notificationReference": { "type": "string" }
+        "notificationRequired": {
+          "type": "boolean"
+        },
+        "notificationDate": {
+          "$ref": "./common.json#/$defs/IsoDate"
+        },
+        "notificationReference": {
+          "type": "string"
+        }
       }
     },
     "holderFitAndProperAttestation": {
@@ -226,11 +293,21 @@
       "description": "Per Insurance Regs Reg 6.3(1)(d) and Reg 6.2A: the binder agreement must require that the holder is at all times fit and proper and has appropriate governance, risk-management, internal controls and IT systems.",
       "additionalProperties": false,
       "properties": {
-        "attested": { "type": "boolean" },
-        "attestationDate": { "$ref": "./common.json#/$defs/IsoDate" },
-        "governanceFrameworkDocumentHash": { "$ref": "./common.json#/$defs/DocumentHash" },
-        "itSystemsAdequacyAttested": { "type": "boolean" },
-        "attestingCredentialRef": { "$ref": "./common.json#/$defs/CredentialReference" }
+        "attested": {
+          "type": "boolean"
+        },
+        "attestationDate": {
+          "$ref": "./common.json#/$defs/IsoDate"
+        },
+        "governanceFrameworkDocumentHash": {
+          "$ref": "./common.json#/$defs/DocumentHash"
+        },
+        "itSystemsAdequacyAttested": {
+          "type": "boolean"
+        },
+        "attestingCredentialRef": {
+          "$ref": "./common.json#/$defs/CredentialReference"
+        }
       }
     },
     "holderPiCoverWarranty": {
@@ -238,10 +315,18 @@
       "description": "Per Insurance Regs Reg 6.3(1)(q): the binder agreement must set out warranties or guarantees to be furnished and insurance to be secured by the binder holder. Where the holder is an FSP, FSCA BN 123/2009 sets PI minimums (R1m for Cat I).",
       "additionalProperties": false,
       "properties": {
-        "piInsuranceRequired": { "type": "boolean" },
-        "minLimitOfIndemnityCents": { "$ref": "./common.json#/$defs/ZarAmountCents" },
-        "attested": { "type": "boolean" },
-        "attestingCredentialRef": { "$ref": "./common.json#/$defs/CredentialReference" }
+        "piInsuranceRequired": {
+          "type": "boolean"
+        },
+        "minLimitOfIndemnityCents": {
+          "$ref": "./common.json#/$defs/ZarAmountCents"
+        },
+        "attested": {
+          "type": "boolean"
+        },
+        "attestingCredentialRef": {
+          "$ref": "./common.json#/$defs/CredentialReference"
+        }
       }
     },
     "dataFeedCadence": {
@@ -251,7 +336,11 @@
       "properties": {
         "cadence": {
           "type": "string",
-          "enum": ["daily", "monthly", "other-agreed"]
+          "enum": [
+            "daily",
+            "monthly",
+            "other-agreed"
+          ]
         },
         "otherAgreedDescription": {
           "type": "string",
@@ -273,7 +362,9 @@
           "type": "boolean",
           "description": "Reg 6.3(1)(t) — BCP including curatorship / business rescue / insolvency contingency for the holder."
         },
-        "businessContinuityDocumentHash": { "$ref": "./common.json#/$defs/DocumentHash" },
+        "businessContinuityDocumentHash": {
+          "$ref": "./common.json#/$defs/DocumentHash"
+        },
         "disputeResolutionClausePresent": {
           "type": "boolean",
           "description": "Reg 6.3(1)(r) — dispute-resolution process."
@@ -301,33 +392,63 @@
           "type": "boolean",
           "description": "True when the UMA holds multiple-insurer binders in the same class requiring Reg 6.2(5) consent."
         },
-        "consentPresent": { "type": "boolean" },
+        "consentPresent": {
+          "type": "boolean"
+        },
         "consentingInsurerUrns": {
           "type": "array",
-          "items": { "$ref": "./common.json#/$defs/SabdsUrn" }
+          "items": {
+            "$ref": "./common.json#/$defs/SabdsUrn"
+          }
         },
-        "consentDocumentHash": { "$ref": "./common.json#/$defs/DocumentHash" }
+        "consentDocumentHash": {
+          "$ref": "./common.json#/$defs/DocumentHash"
+        }
       }
     },
     "reviewFrequency": {
       "type": "string",
-      "enum": ["annual", "semi-annual", "quarterly", "ad-hoc"],
+      "enum": [
+        "annual",
+        "semi-annual",
+        "quarterly",
+        "ad-hoc"
+      ],
       "description": "Binders must be reviewed at least annually under the 2017 Regulations."
     },
-    "lastReviewDate": { "$ref": "./common.json#/$defs/IsoDate" },
-    "nextReviewDate": { "$ref": "./common.json#/$defs/IsoDate" },
-    "effectiveDate": { "$ref": "./common.json#/$defs/IsoDate" },
-    "terminationDate": { "$ref": "./common.json#/$defs/IsoDate" },
+    "lastReviewDate": {
+      "$ref": "./common.json#/$defs/IsoDate"
+    },
+    "nextReviewDate": {
+      "$ref": "./common.json#/$defs/IsoDate"
+    },
+    "effectiveDate": {
+      "$ref": "./common.json#/$defs/IsoDate"
+    },
+    "terminationDate": {
+      "$ref": "./common.json#/$defs/IsoDate"
+    },
     "status": {
       "type": "string",
-      "enum": ["draft", "effective", "under-review", "suspended", "terminated", "expired"]
+      "enum": [
+        "draft",
+        "effective",
+        "under-review",
+        "suspended",
+        "terminated",
+        "expired"
+      ]
     },
     "signedAgreementReference": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "documentHash": { "$ref": "./common.json#/$defs/DocumentHash" },
-        "counterSignedDate": { "$ref": "./common.json#/$defs/IsoDate" }
+        "documentHash": {
+          "$ref": "./common.json#/$defs/DocumentHash"
+        },
+        "counterSignedDate": {
+          "$ref": "./common.json#/$defs/IsoDate"
+        }
       }
     },
     "lloydsExtension": {
@@ -335,13 +456,21 @@
       "description": "Populated only if this binder is a Lloyd's binding authority.",
       "additionalProperties": false,
       "properties": {
-        "bindingAuthorityReference": { "type": "string" },
-        "sponsoringManagingAgent": { "type": "string" },
+        "bindingAuthorityReference": {
+          "type": "string"
+        },
+        "sponsoringManagingAgent": {
+          "type": "string"
+        },
         "syndicates": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
-        "atlasReference": { "type": "string" }
+        "atlasReference": {
+          "type": "string"
+        }
       }
     }
   },
@@ -349,14 +478,24 @@
     {
       "description": "Profit-participation rule per Insurance Regs Reg 6.4(3)/(4) read with Reg 3.22: profit-participation is prohibited for non-mandated intermediaries (absent narrow cell-structure carve-outs, which sit outside this rule). When holderKind is 'non-mandated-intermediary', commercialTerms.profitShareArrangementExists MUST NOT be true.",
       "if": {
-        "properties": { "holderKind": { "const": "non-mandated-intermediary" } },
-        "required": ["holderKind"]
+        "properties": {
+          "holderKind": {
+            "const": "non-mandated-intermediary"
+          }
+        },
+        "required": [
+          "holderKind"
+        ]
       },
       "then": {
         "properties": {
           "commercialTerms": {
             "properties": {
-              "profitShareArrangementExists": { "not": { "const": true } }
+              "profitShareArrangementExists": {
+                "not": {
+                  "const": true
+                }
+              }
             }
           }
         }

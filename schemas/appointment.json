@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.sabds.org/v0.1/appointment.json",
+  "$id": "https://schemas.sabds.org/v0.2/appointment.json",
   "title": "SABDS Appointment",
   "description": "A commercial appointment between a broker (FSP) and an insurer, under which the broker is authorised to distribute the insurer's products. Does not include delegated underwriting authority — for that, see Binder. Per the PPR, the insurer must always be a signatory, even in tripartite sub-broker structures.",
   "type": "object",
@@ -20,9 +20,11 @@
     },
     "schemaVersion": {
       "type": "string",
-      "const": "0.1"
+      "const": "0.2"
     },
-    "recordMetadata": { "$ref": "./common.json#/$defs/RecordMetadata" },
+    "recordMetadata": {
+      "$ref": "./common.json#/$defs/RecordMetadata"
+    },
     "brokerUrn": {
       "$ref": "./common.json#/$defs/SabdsUrn",
       "description": "The broker party to this appointment."
@@ -55,15 +57,28 @@
       "description": "Additional parties to the appointment where the relationship is not purely bilateral between broker and insurer. Per post-2018 PPR, the insurer must always be a signatory even in sub-broker structures. A UMA intermediating the relationship should be recorded in `umaUrn`; the `underwriting-manager` role here is reserved for UMAs participating as an additional party (e.g. multi-UMA arrangements) beyond the primary UMA.",
       "items": {
         "type": "object",
-        "required": ["partyUrn", "role"],
+        "required": [
+          "partyUrn",
+          "role"
+        ],
         "additionalProperties": false,
         "properties": {
-          "partyUrn": { "$ref": "./common.json#/$defs/SabdsUrn" },
+          "partyUrn": {
+            "$ref": "./common.json#/$defs/SabdsUrn"
+          },
           "role": {
             "type": "string",
-            "enum": ["administrator", "sub-broker", "underwriting-manager", "cell-captive-owner", "other"]
+            "enum": [
+              "administrator",
+              "sub-broker",
+              "underwriting-manager",
+              "cell-captive-owner",
+              "other"
+            ]
           },
-          "roleDescription": { "type": "string" }
+          "roleDescription": {
+            "type": "string"
+          }
         }
       }
     },
@@ -77,7 +92,9 @@
           "description": "FAIS product categories this appointment covers. Must be a subset of the broker's authorised categories.",
           "items": {
             "type": "object",
-            "required": ["category"],
+            "required": [
+              "category"
+            ],
             "additionalProperties": false,
             "properties": {
               "category": {
@@ -86,7 +103,9 @@
               },
               "subCategories": {
                 "type": "array",
-                "items": { "type": "string" }
+                "items": {
+                  "type": "string"
+                }
               }
             }
           }
@@ -94,16 +113,25 @@
         "geographicScope": {
           "type": "array",
           "description": "Countries or SA provinces in scope. Empty means nationwide SA.",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
         "linesOfBusiness": {
           "type": "array",
           "description": "Free-text lines of business, e.g. 'commercial property', 'motor fleet'.",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
         "exclusivityClause": {
           "type": "string",
-          "enum": ["non-exclusive", "exclusive-territory", "exclusive-product-line", "full-exclusive"]
+          "enum": [
+            "non-exclusive",
+            "exclusive-territory",
+            "exclusive-product-line",
+            "full-exclusive"
+          ]
         }
       }
     },
@@ -116,7 +144,9 @@
           "type": "boolean",
           "description": "True = premium is at insurer's risk from the moment the broker receives it (risk-transfer). False = broker holds as agent of policyholder until paid over."
         },
-        "directCollectionAuthorised": { "type": "boolean" },
+        "directCollectionAuthorised": {
+          "type": "boolean"
+        },
         "fscaNotificationDate": {
           "$ref": "./common.json#/$defs/IsoDate",
           "description": "Required if directCollectionAuthorised=true. FSCA notification must precede the arrangement by at least 30 days."
@@ -127,8 +157,12 @@
         }
       }
     },
-    "effectiveDate": { "$ref": "./common.json#/$defs/IsoDate" },
-    "reviewDate": { "$ref": "./common.json#/$defs/IsoDate" },
+    "effectiveDate": {
+      "$ref": "./common.json#/$defs/IsoDate"
+    },
+    "reviewDate": {
+      "$ref": "./common.json#/$defs/IsoDate"
+    },
     "terminationNoticePeriodDays": {
       "type": "integer",
       "minimum": 0,
@@ -140,14 +174,23 @@
     },
     "status": {
       "type": "string",
-      "enum": ["draft", "effective", "suspended", "terminated", "expired"]
+      "enum": [
+        "draft",
+        "effective",
+        "suspended",
+        "terminated",
+        "expired"
+      ]
     },
     "hasConfidentialCommercialTerms": {
       "type": "boolean",
       "description": "Existence flag for commission/fee arrangements. Actual values are out of scope per ADR-004."
     },
     "confidentialTermsCommitment": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "default": null,
       "additionalProperties": true,
       "description": "Reserved for v2.x. Will carry a cryptographic commitment to the confidential commercial terms (commission %, overrides, profit share) so receivers can verify regulatory-compliance facts without seeing the rates. MUST be null or omitted in v1.x — no commitment scheme is yet standardised. v1.x validators MUST accept an arbitrary object here without rejecting it, so a v2.x-produced document remains parseable by a v1.x consumer. The concrete sub-schema will be pinned in v2.0 once a suitable ZK-friendly commitment scheme is adopted. See ADR-004."
@@ -157,11 +200,17 @@
       "description": "Reference to the executed agreement document.",
       "additionalProperties": false,
       "properties": {
-        "documentHash": { "$ref": "./common.json#/$defs/DocumentHash" },
-        "counterSignedDate": { "$ref": "./common.json#/$defs/IsoDate" },
+        "documentHash": {
+          "$ref": "./common.json#/$defs/DocumentHash"
+        },
+        "counterSignedDate": {
+          "$ref": "./common.json#/$defs/IsoDate"
+        },
         "signatories": {
           "type": "array",
-          "items": { "$ref": "./common.json#/$defs/PartyReference" }
+          "items": {
+            "$ref": "./common.json#/$defs/PartyReference"
+          }
         }
       }
     },

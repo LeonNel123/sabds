@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.sabds.org/v0.1/insurer.json",
+  "$id": "https://schemas.sabds.org/v0.2/insurer.json",
   "title": "SABDS Insurer",
   "description": "A licensed South African insurer — the party that carries insurance risk, holds the capital reserves required by law, and is legally obligated to pay claims on valid losses. Licensed under the Insurance Act 18 of 2017, prudentially supervised by the Prudential Authority (within SARB) under the FSR Act 9/2017 framework, and supervised for market conduct by the FSCA. Most insurers are also FSPs under FAIS for direct-selling operations. Per ADR-006, Insurer is a distinct SABDS entity alongside Broker and UMA.",
   "type": "object",
@@ -22,10 +22,14 @@
     },
     "schemaVersion": {
       "type": "string",
-      "const": "0.1"
+      "const": "0.2"
     },
-    "recordMetadata": { "$ref": "./common.json#/$defs/RecordMetadata" },
-    "legalEntity": { "$ref": "./common.json#/$defs/LegalEntity" },
+    "recordMetadata": {
+      "$ref": "./common.json#/$defs/RecordMetadata"
+    },
+    "legalEntity": {
+      "$ref": "./common.json#/$defs/LegalEntity"
+    },
     "fspRegistration": {
       "$ref": "./common.json#/$defs/FspRegistration",
       "description": "Optional. Populated where the insurer is also authorised as an FSP under FAIS (common for insurers that sell directly to policyholders alongside distributing through intermediaries)."
@@ -33,7 +37,11 @@
     "insuranceLicence": {
       "type": "object",
       "description": "Licence under the Insurance Act 18 of 2017. Required — this is the defining authorisation for an Insurer entity.",
-      "required": ["licenceNumber", "licenceType", "status"],
+      "required": [
+        "licenceNumber",
+        "licenceType",
+        "status"
+      ],
       "additionalProperties": false,
       "properties": {
         "licenceNumber": {
@@ -42,20 +50,39 @@
         },
         "licenceType": {
           "type": "string",
-          "enum": ["life", "non-life", "composite", "micro-insurer", "reinsurer", "branch-of-foreign-reinsurer"],
+          "enum": [
+            "life",
+            "non-life",
+            "composite",
+            "micro-insurer",
+            "reinsurer",
+            "branch-of-foreign-reinsurer"
+          ],
           "description": "Licence type per the Insurance Act 18/2017 framework. 'composite' covers insurers licensed to write both life and non-life business."
         },
         "status": {
           "type": "string",
-          "enum": ["active", "conditional", "suspended", "withdrawn", "under-run-off"]
+          "enum": [
+            "active",
+            "conditional",
+            "suspended",
+            "withdrawn",
+            "under-run-off"
+          ]
         },
-        "authorisationDate": { "$ref": "./common.json#/$defs/IsoDate" },
+        "authorisationDate": {
+          "$ref": "./common.json#/$defs/IsoDate"
+        },
         "conditions": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "description": "Any conditions attached to the licence by the PA."
         },
-        "licenceDocumentHash": { "$ref": "./common.json#/$defs/DocumentHash" }
+        "licenceDocumentHash": {
+          "$ref": "./common.json#/$defs/DocumentHash"
+        }
       }
     },
     "licenceClasses": {
@@ -63,7 +90,9 @@
       "description": "Classes of insurance business the insurer is licensed to write, per Table 1 of Schedule 2 to the Insurance Act 18/2017. Non-life classes: motor, fire, liability, engineering, marine, transport, property, guarantee, consumer credit, accident and health, miscellaneous. Life classes: Life Annuities, Individual Investments, Income Drawdown, Risk, Fund Risk, Credit Life, Funeral, Health.",
       "items": {
         "type": "object",
-        "required": ["class"],
+        "required": [
+          "class"
+        ],
         "additionalProperties": false,
         "properties": {
           "class": {
@@ -72,12 +101,18 @@
           },
           "subClasses": {
             "type": "array",
-            "items": { "type": "string" }
+            "items": {
+              "type": "string"
+            }
           },
-          "authorisationDate": { "$ref": "./common.json#/$defs/IsoDate" },
+          "authorisationDate": {
+            "$ref": "./common.json#/$defs/IsoDate"
+          },
           "conditions": {
             "type": "array",
-            "items": { "type": "string" }
+            "items": {
+              "type": "string"
+            }
           }
         }
       }
@@ -95,12 +130,16 @@
           "type": "boolean",
           "description": "Attestation that the insurer meets its Solvency Capital Requirement (SCR) and Minimum Capital Requirement (MCR) under the Insurance Act 18/2017 prudential framework as at the attestation date."
         },
-        "attestationAsOf": { "$ref": "./common.json#/$defs/IsoDate" },
+        "attestationAsOf": {
+          "$ref": "./common.json#/$defs/IsoDate"
+        },
         "latestSubmittedReturnReference": {
           "type": "string",
           "description": "Reference to the latest Quantitative Report or equivalent prudential return filed with the PA."
         },
-        "attestingCredentialRef": { "$ref": "./common.json#/$defs/CredentialReference" }
+        "attestingCredentialRef": {
+          "$ref": "./common.json#/$defs/CredentialReference"
+        }
       }
     },
     "cellCaptiveStructure": {
@@ -108,7 +147,9 @@
       "description": "Populated where the insurer hosts cell-captive arrangements (e.g. Compass Insurance, Guardrisk, Centriq). The cell-owner side of the arrangement is modelled on uma.json#cellCaptiveStructure (where the cell owner is a UMA).",
       "additionalProperties": false,
       "properties": {
-        "hostsCells": { "type": "boolean" },
+        "hostsCells": {
+          "type": "boolean"
+        },
         "cellCaptiveLicence": {
           "type": "boolean",
           "description": "Whether the insurer holds an explicit cell-captive licence endorsement from the PA."
@@ -124,43 +165,67 @@
       "description": "Group and holding-company relationships. Useful for counterparties assessing group-level exposure and for the Reg 6.2(3) UMA non-association rule where a broker may be associated with an insurer-group entity.",
       "additionalProperties": false,
       "properties": {
-        "holdingCompanyUrn": { "$ref": "./common.json#/$defs/SabdsUrn" },
-        "holdingCompanyDisplayName": { "type": "string" },
+        "holdingCompanyUrn": {
+          "$ref": "./common.json#/$defs/SabdsUrn"
+        },
+        "holdingCompanyDisplayName": {
+          "type": "string"
+        },
         "groupInsuranceCompanyUrn": {
           "$ref": "./common.json#/$defs/SabdsUrn",
           "description": "URN of the designated Group Insurance Company under Insurance Act Chapter 7 group supervision, if any."
         },
         "subsidiaryInsurerUrns": {
           "type": "array",
-          "items": { "$ref": "./common.json#/$defs/SabdsUrn" },
+          "items": {
+            "$ref": "./common.json#/$defs/SabdsUrn"
+          },
           "description": "SABDS URNs of subsidiary insurers within the same group."
         },
         "relatedUmaUrns": {
           "type": "array",
-          "items": { "$ref": "./common.json#/$defs/SabdsUrn" },
+          "items": {
+            "$ref": "./common.json#/$defs/SabdsUrn"
+          },
           "description": "UMAs the insurer operates or has a controlling interest in. Material for Reg 6.2(3) and Reg 6.2(5) checks."
         }
       }
     },
-    "ownership": { "$ref": "./common.json#/$defs/Ownership" },
+    "ownership": {
+      "$ref": "./common.json#/$defs/Ownership"
+    },
     "professionalIndemnity": {
       "type": "array",
       "description": "PI / D&O / Crime / Cyber cover held by the insurer entity itself.",
-      "items": { "$ref": "./common.json#/$defs/ProfessionalIndemnityItem" }
+      "items": {
+        "$ref": "./common.json#/$defs/ProfessionalIndemnityItem"
+      }
     },
-    "kycStatus": { "$ref": "./common.json#/$defs/KycStatus" },
-    "financialStability": { "$ref": "./common.json#/$defs/FinancialStability" },
+    "kycStatus": {
+      "$ref": "./common.json#/$defs/KycStatus"
+    },
+    "financialStability": {
+      "$ref": "./common.json#/$defs/FinancialStability"
+    },
     "bankDetails": {
       "type": "array",
       "description": "Bank accounts relevant to premium collection from intermediaries and payments to intermediaries.",
-      "items": { "$ref": "./common.json#/$defs/BankAccount" }
+      "items": {
+        "$ref": "./common.json#/$defs/BankAccount"
+      }
     },
-    "beeStatus": { "$ref": "./common.json#/$defs/BeeStatus" },
-    "operationalCapabilities": { "$ref": "./common.json#/$defs/OperationalCapabilities" },
+    "beeStatus": {
+      "$ref": "./common.json#/$defs/BeeStatus"
+    },
+    "operationalCapabilities": {
+      "$ref": "./common.json#/$defs/OperationalCapabilities"
+    },
     "representatives": {
       "type": "array",
       "description": "KIs and Reps where the insurer is FSP-registered for direct-selling operations. Person details live in the Person schema.",
-      "items": { "$ref": "./common.json#/$defs/RepresentativeEntry" }
+      "items": {
+        "$ref": "./common.json#/$defs/RepresentativeEntry"
+      }
     }
   }
 }

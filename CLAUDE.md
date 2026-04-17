@@ -104,7 +104,7 @@ explicit exception with rationale surfaced to me, not a silent workaround.
 ## Schema conventions
 
 - Every root schema declares `"$schema": "https://json-schema.org/draft/2020-12/schema"`
-  and an `"$id"` under `https://schemas.sabds.org/v0.1/`.
+  and an `"$id"` under `https://schemas.sabds.org/v0.2/` (bumped from `v0.1` at the v0.2 release; see `docs/releases/v0.2.md`).
 - Objects use `"additionalProperties": false` by default. New fields are
   added explicitly; free-form extension points are opt-in, not default.
 - Cross-schema references use relative paths:
