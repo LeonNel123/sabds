@@ -49,7 +49,7 @@ Every broker-to-insurer/UMA relationship in South Africa today involves the same
 | `uma.json` schema | v0.1 Valid | Distinct entity per ADR-006; SAUMA attestations, non-association (Reg 6.2(3)), multi-insurer consent (Reg 6.2(5)) |
 | `outsourcing.json` schema | v0.1 Valid | JS 1/2024 per ADR-007; 20-item mandatory contents (s.9.1), dual PA+FSCA notifications (s.8.1), materiality gate (s.7.2), GOI 4 F&P flow-through, anti-double-dipping vs Binder (s.5.7(b)) |
 | `insurer.json` schema | v0.1 Valid | Insurance Act 18/2017 licence, Schedule 2 Table 1 classes, PA prudential attestation, cell-captive host, group structure |
-| `credential.json` schema | Not started | SD-JWT VC envelope + SABDS-specific claim types |
+| `credential.json` schema | v0.1 Valid | VC Data Model 2.0 envelope per ADR-001 with vct for SD-JWT VC; catalogue of 35 SABDS-specific credential types |
 | OpenAPI 3.1 description | Not started | |
 | AsyncAPI 3.0 description | Not started | |
 | Reference TypeScript types | Not started | |
