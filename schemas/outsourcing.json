@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sabds.org/v0.1/outsourcing.json",
+  "title": "SABDS Outsourcing Arrangement",
+  "description": "An outsourcing arrangement between an insurer and a service provider for a material function per Joint Standard 1 of 2024 (PA + FSCA, Outsourcing by Insurers, effective 1 December 2024, repealing Prudential Standard GOI 5). Distinct from Binder per ADR-007. JS 1/2024 s.5.7(b) anti-double-dipping rule presupposes Binder and OutsourcingArrangement are siblings: an activity for which a binder fee is payable under a parallel Binder may not also be remunerated under this arrangement.",
+  "type": "object",
+  "required": [
+    "urn",
+    "insurerUrn",
+    "serviceProviderUrn",
+    "materialFunctionDescription",
+    "effectiveDate",
+    "status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "urn": {
+      "$ref": "./common.json#/$defs/SabdsUrn",
+      "description": "Canonical SABDS URN. Format: urn:sabds:outsourcing:{insurerFsp}:{serviceProviderFsp}:{yyyymmdd} per ADR-007."
+    },
+    "schemaVersion": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "recordMetadata": { "$ref": "./common.json#/$defs/RecordMetadata" },
+    "insurerUrn": {
+      "$ref": "./common.json#/$defs/SabdsUrn",
+      "description": "The insurer outsourcing the material function."
+    },
+    "serviceProviderUrn": {
+      "$ref": "./common.json#/$defs/SabdsUrn",
+      "description": "The service provider (SP). Typically a UMA or an administrative FSP; may be a broker or another SABDS entity. Expected URN types: uma, broker, insurer."
+    },
+    "serviceProviderKind": {
+      "type": "string",
+      "enum": ["underwriting-manager", "administrative-fsp", "broker", "insurer", "other"],
+      "description": "Regulatory character of the service provider in this arrangement. Does not duplicate the SP's SABDS entity-type — one entity may play different roles in different outsourcing arrangements."
+    },
+    "materialFunctionDescription": {
+      "type": "string",
+      "description": "Description of the material function being outsourced per JS 1/2024 s.2 'material function' definition. JS 1/2024 s.3.2 confines the Joint Standard to material functions only; non-material outsourcing is out of scope for SABDS."
+    },
+    "materialityBasis": {
+      "type": "string",
+      "enum": [
+        "automatic-senior-management-function",
+        "automatic-control-function",
+        "assessed-material-by-insurer"
+      ],
+      "description": "How the function was classified as material. JS 1/2024 s.7.2 automatically classifies senior management and control functions as material; other functions are assessed by the insurer against the s.2 definition."
+    },
+    "mandatoryAgreementContents": {
+      "type": "object",
+      "description": "Attestation that the 20-item mandatory-contents list from JS 1/2024 s.9.1 is covered by the executed outsourcing agreement. Each flag maps to a paragraph of s.9.1.",
+      "additionalProperties": false,
+      "properties": {
+        "duration": { "type": "boolean", "description": "s.9.1(a) — duration / term of the arrangement." },
+        "typeAndFrequency": { "type": "boolean", "description": "s.9.1(b) — type and frequency of the activity." },
+        "serviceLevel": { "type": "boolean", "description": "s.9.1(c) — service-level commitments." },
+        "governanceAndRiskControls": { "type": "boolean", "description": "s.9.1(d) — governance and risk controls the SP must maintain." },
+        "legalCompliance": { "type": "boolean", "description": "s.9.1(e) — compliance with applicable laws." },
+        "remuneration": { "type": "boolean", "description": "s.9.1(f) — Rand value or calculation basis of remuneration." },
+        "reportingCadence": { "type": "boolean", "description": "s.9.1(g) — reporting frequency and form." },
+        "monitoring": { "type": "boolean", "description": "s.9.1(h) — monitoring arrangements." },
+        "periodicReviews": { "type": "boolean", "description": "s.9.1(i) — periodic reviews." },
+        "dataAccess": { "type": "boolean", "description": "s.9.1(j) — access to data including policyholder-monitoring data." },
+        "confidentialityAndDataSecurity": { "type": "boolean", "description": "s.9.1(k) — confidentiality, privacy, data security." },
+        "subContracting": { "type": "boolean", "description": "s.9.1(l) — sub-contracting rules." },
+        "ipOwnership": { "type": "boolean", "description": "s.9.1(m) — intellectual-property ownership." },
+        "businessContinuity": { "type": "boolean", "description": "s.9.1(n) — BCP including SP curatorship / insolvency continuity." },
+        "inspectionAccess": { "type": "boolean", "description": "s.9.1(o) — inspection access for the insurer AND for the Authorities." },
+        "terminationTriggers": { "type": "boolean", "description": "s.9.1(p) — termination triggers." },
+        "indemnityAndLiability": { "type": "boolean", "description": "s.9.1(q) — indemnity / liability." },
+        "warrantiesAndInsurance": { "type": "boolean", "description": "s.9.1(r) — warranties / insurance the SP must carry." },
+        "disputeResolution": { "type": "boolean", "description": "s.9.1(s) — dispute-resolution process." },
+        "terminationRunOffPeriod": { "type": "boolean", "description": "s.9.1(t) — reasonable termination / run-off period." }
+      }
+    },
+    "notifications": {
+      "type": "object",
+      "description": "JS 1/2024 notification duties. Per s.8.1, material outsourcings require a pre-entry notification to both the Prudential Authority and the FSCA, at least 30 days before entering the arrangement. Post-termination notification per s.10.6 is within 7 days.",
+      "additionalProperties": false,
+      "properties": {
+        "preEntryNotificationToPADate": {
+          "$ref": "./common.json#/$defs/IsoDate",
+          "description": "Date the insurer notified the Prudential Authority. Per s.8.1, must be at least 30 days before entering the arrangement."
+        },
+        "preEntryNotificationToFSCADate": {
+          "$ref": "./common.json#/$defs/IsoDate",
+          "description": "Date the insurer notified the FSCA. Per s.8.1, must be at least 30 days before entering the arrangement."
+        },
+        "postTerminationNotificationDate": {
+          "$ref": "./common.json#/$defs/IsoDate",
+          "description": "Per s.10.6 — within 7 days of the date of termination."
+        },
+        "materialDevelopmentNotifications": {
+          "type": "array",
+          "description": "Per JS 1/2024 s.10.5, notify 'as soon as reasonably possible' of material developments (pending termination, material non-performance).",
+          "items": {
+            "type": "object",
+            "required": ["notificationDate", "summary"],
+            "additionalProperties": false,
+            "properties": {
+              "notificationDate": { "$ref": "./common.json#/$defs/IsoDate" },
+              "summary": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "fitAndProper": {
+      "type": "object",
+      "description": "Service-provider fit-and-proper attestations. Per JS 1/2024 s.7.5(d), SP key persons must meet Prudential Standard GOI 4 (Fitness and Propriety of Key Persons of Insurers).",
+      "additionalProperties": false,
+      "properties": {
+        "goi4ComplianceAttested": {
+          "type": "boolean",
+          "description": "Attestation that SP key persons meet GOI 4 requirements."
+        },
+        "attestationDate": { "$ref": "./common.json#/$defs/IsoDate" },
+        "attestingCredentialRef": { "$ref": "./common.json#/$defs/CredentialReference" }
+      }
+    },
+    "nonDelegationAcknowledgement": {
+      "type": "object",
+      "description": "Per JS 1/2024 s.5.8, the insurer retains responsibility and accountability for all regulatory obligations relating to a function, whether or not it is outsourced. This block records the insurer's acknowledgement of non-delegation.",
+      "additionalProperties": false,
+      "properties": {
+        "acknowledged": { "type": "boolean" },
+        "acknowledgedByRole": {
+          "type": "string",
+          "description": "Role of the insurer officer making the acknowledgement, e.g. 'Chief Risk Officer'."
+        },
+        "acknowledgementDate": { "$ref": "./common.json#/$defs/IsoDate" }
+      }
+    },
+    "binderLinkage": {
+      "type": "object",
+      "description": "Where this outsourcing arrangement coexists with a Binder between the same (insurer, SP) pair — common for UMAs — records the link and confirms JS 1/2024 s.5.7(b) anti-double-dipping compliance. The anti-double-dipping conformance invariant (ADR-007) is enforced at the conformance-suite level across records.",
+      "additionalProperties": false,
+      "properties": {
+        "linkedBinderUrn": {
+          "$ref": "./common.json#/$defs/SabdsUrn",
+          "description": "URN of the sibling Binder between the same insurer and service provider, if any."
+        },
+        "antiDoubleDippingAttested": {
+          "type": "boolean",
+          "description": "Per JS 1/2024 s.5.7(b): attestation that remuneration under this arrangement does not cover any function for which a binder fee is separately payable under the linked binder."
+        },
+        "attestationDate": { "$ref": "./common.json#/$defs/IsoDate" }
+      }
+    },
+    "effectiveDate": { "$ref": "./common.json#/$defs/IsoDate" },
+    "terminationDate": {
+      "$ref": "./common.json#/$defs/IsoDate",
+      "description": "Populated only when status is 'terminated'."
+    },
+    "reviewFrequency": {
+      "type": "string",
+      "enum": ["annual", "semi-annual", "quarterly", "ad-hoc"]
+    },
+    "lastReviewDate": { "$ref": "./common.json#/$defs/IsoDate" },
+    "nextReviewDate": { "$ref": "./common.json#/$defs/IsoDate" },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "effective", "suspended", "terminated", "expired"]
+    },
+    "signedAgreementReference": {
+      "type": "object",
+      "description": "Reference to the executed outsourcing agreement.",
+      "additionalProperties": false,
+      "properties": {
+        "documentHash": { "$ref": "./common.json#/$defs/DocumentHash" },
+        "counterSignedDate": { "$ref": "./common.json#/$defs/IsoDate" },
+        "signatories": {
+          "type": "array",
+          "items": { "$ref": "./common.json#/$defs/PartyReference" }
+        }
+      }
+    },
+    "transitionalCompliance": {
+      "type": "object",
+      "description": "Per JS 1/2024 s.11.3: pre-existing arrangements (predating the 1 December 2024 commencement) have 24 months or until renewal / renegotiation, whichever occurs first, to comply. During the transition period, GOI 5 continues to apply to pre-existing arrangements (s.11.4).",
+      "additionalProperties": false,
+      "properties": {
+        "isPreCommencementArrangement": {
+          "type": "boolean",
+          "description": "True if the arrangement predates 1 December 2024."
+        },
+        "complianceByDate": {
+          "$ref": "./common.json#/$defs/IsoDate",
+          "description": "The earlier of 1 December 2026 or the next renewal / renegotiation date."
+        },
+        "complianceAchievedDate": { "$ref": "./common.json#/$defs/IsoDate" }
+      }
+    }
+  }
+}

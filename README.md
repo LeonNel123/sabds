@@ -38,15 +38,17 @@ Every broker-to-insurer/UMA relationship in South Africa today involves the same
 | Component | Status | Notes |
 |---|---|---|
 | PRD | v0.1 Complete | Ready for stakeholder review |
-| ADRs | v0.1 Complete | 5 published; more to follow as design progresses |
-| Empirical scope check | v0.1 Draft | Desk-based; needs Phase 0 validation against 3 more real packs |
-| `common.json` schema | v0.1 Valid | Passes JSON Schema 2020-12 meta-validation |
+| ADRs | v0.1 Complete | 8 published (ADR-001 through ADR-008) |
+| Empirical scope check | v0.1 + Phase 0 results | Primary-source validated against BN 194, Insurance Regs Part 6, FIC Act + GN 7 + PCC 51, FAIS Act s.14, GLA Act 22/2022, GG 47596, JS 1/2024 |
+| Proposal triage v0.2 | Draft | 27 v0.2 / 14 Defer v1.0 / 8 Reject (core) |
+| `common.json` schema | v0.1 Valid | 26 shared `$defs` including PersonUrn, LloydsCoverholderExtension, and the FSP shared surface |
 | `broker.json` schema | v0.1 Valid | Validates realistic test documents |
 | `appointment.json` schema | v0.1 Valid | |
 | `binder.json` schema | v0.1 Valid | |
 | `person.json` schema | v0.1 Valid | KI/Rep/director/BO; BN 194, FAIS Notice 86/2018, FAIS Act s.14 fields; PersonUrn per ADR-008 |
-| `insurer.json` schema | Not started | |
 | `uma.json` schema | v0.1 Valid | Distinct entity per ADR-006; SAUMA attestations, non-association (Reg 6.2(3)), multi-insurer consent (Reg 6.2(5)) |
+| `outsourcing.json` schema | v0.1 Valid | JS 1/2024 per ADR-007; 20-item mandatory contents (s.9.1), dual PA+FSCA notifications (s.8.1), materiality gate (s.7.2), GOI 4 F&P flow-through, anti-double-dipping vs Binder (s.5.7(b)) |
+| `insurer.json` schema | Not started | |
 | `credential.json` schema | Not started | SD-JWT VC envelope + SABDS-specific claim types |
 | OpenAPI 3.1 description | Not started | |
 | AsyncAPI 3.0 description | Not started | |
