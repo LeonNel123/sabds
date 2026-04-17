@@ -514,3 +514,79 @@ The proposals referenced above are consolidated here. Not implemented — surfac
 **Packs carried forward from original matrix (unchanged this pass):** Hollard, Santam, Lloyd's SA.
 
 **Known-gated packs (requested for future passes):** OMI Intermediary Agreement, OMART, Bryte core, Leppard, SHA, Mirabilis, Etana, CIA, Genric.
+
+---
+
+## 10. Primary-source update — 2026-04-17 (second pass)
+
+A follow-up research sweep on the eight chaseable gaps from §7 above. Five are now resolved against primary text; three remain gated; one is retracted as non-existent. Three items in §§2, 3 and 6 are corrected below based on primary wording.
+
+### 10.1. Retractions and corrections
+
+**(a) Proposal #4 citation — correction.** §3.1 and §6.1 cite s.32(3)(d) for the permitted list of CPD-reduction reasons. Primary text places the reasons at **BN 194 s.34(1)(a)–(c)** (maternity/paternity/adoption leave; long-term illness or disability; caring for a family member with same). s.32(3)(d) is the *recordkeeping obligation* — the FSP must "record the dates of, reasons for and retain supporting evidence for any decision of the FSP to reduce CPD requirements in accordance with section 34". Proposal #4 citation should read: "reasons — BN 194 s.34(1)(a)–(c); recordkeeping — s.32(3)(d)".
+
+**(b) Schedule 1 Item 8 carve-outs — retraction.** §3.3 and §6.3 characterise Item 8 as applying to long-term / life brokers in-scope classes (Life Annuities / Individual Investments / Income Drawdown). This came from Treasury's pre-gazette Consultation Document. The final gazetted wording (**GG 47596, GN 2800, 29 November 2022**, effective 19 December 2022) is:
+
+> "A person who carries on a 'life insurance business' as defined in the Insurance Act, 2017 (Act 18 of 2017), but excludes reinsurance business as defined in that Act."
+
+Only reinsurance is carved out. There are no product-class carve-outs. Proposal #26 citation should read: "Items 8 and 12 per GG 47596, GN 2800, 29 Nov 2022, effective 19 December 2022".
+
+**(c) "GN R1256" reference — retraction.** §2.1 of Phase 0 references "GN R1256 of 15 December 2017 (Insurance Act Regulations)". No such instrument was located in primary indices, SAFLII, LawLibrary, Justice or Treasury. The 15 December 2017 insurance-regulation cluster is:
+
+- **GG 41329 / GN 1433** — ST PPRs
+- **GG 41321 / GN 1407** — LT PPRs
+- **GG 41334 / GN 1437 and GN 1438** — binder-regs amendments to R.1492 (LT) and R.1493 (ST)
+
+**GG 41388 (18 January 2018)** carries the **Insurance Act 18/2017 itself**. Additionally, s.72 of the Insurance Act is the **repeal** section, not a regulation-making power — Prudential and Conduct Standards flow from Insurance Act s.70 and FSR Act 9/2017 Chapter 7.
+
+Retract the "R1256" reference and read §2.1 as: "Binder arrangements live in Part 6 of GN R1492 (LT) and GN R1493 (ST), both as amended by GN R1437/R1438 (GG 41334, 15 December 2017). Remuneration caps are in Part 3C (Regs 3.19–3.22)."
+
+### 10.2. Primary-verified citations (new this pass)
+
+**FAIS Act 37/2002 s.14 (debarment)** — verified via FAIS Ombud republication of the Sabinet Netlaw consolidation (print date 25 June 2018), incorporating the substitution by FSR Act 9/2017 s.290 effective 1 April 2018. Citation pattern: "FAIS Act 37/2002 s.14 as substituted by FSR Act 9/2017 s.290 w.e.f. 1 April 2018".
+
+Operative subsections:
+- s.14(1)(a) — mandatory debarment duty where the FSP is satisfied the person has contravened FAIS in a material manner or no longer meets s.13(2)(a) fit-and-proper requirements.
+- s.14(5) — six-month commencement window after a person ceases to be a representative.
+- s.14(7) verbatim: "that register must be published on the web site of the Authority, or by means of any other appropriate public media."
+- s.14(9) — re-authorisation bar per s.13(1)(b)(ii).
+- Review channel — FSR Act Ch.15 (s.14(3)(c)(ii)–(iii)); the right of review is not stated in s.14 itself.
+
+**General Laws (AML/CFT) Amendment Act 22/2022** — verified via GG 47815 (29 December 2022). Operative sections commenced 31 December 2022 per Proclamation 109, GG 47805.
+
+- s.25 amends FIC Act s.21F: retitled "Foreign politically exposed person" (convention: FPEP).
+- s.26 amends FIC Act s.21G: retitled "Domestic politically exposed person and prominent influential person" (DPEP + PIP as separate categories).
+- s.27 amends FIC Act s.21H: applies to immediate family members and known close associates of FPEPs, DPEPs, and PIPs.
+- s.53 inserts **Schedule 3C — Prominent Influential Person**: "an individual who holds, or has held at any time in the preceding 12 months, the position of — chairperson of the board of directors; chairperson of the audit committee; executive officer; or chief financial officer, of a company … if the company provides goods or services to an organ of state and the annual transactional value … exceeds an amount determined by the Minister by notice in the Gazette."
+
+**PIP is a new, separate category**, not a rename of DPIP. DPIP → DPEP (same subject, renamed). PIP is a third category covering private-sector executives of state-contracting companies above a ministerial threshold. Proposal #25 must model DPEP + FPEP + PIP as three distinct screenings plus the family/associate flag.
+
+**FIC Act Schedule 1 amendments** — verified via GG 47596, GN 2800, 29 November 2022, effective 19 December 2022. See §10.1(b) above for Item 8 verbatim. Item 12 verbatim:
+
+> "A person who carries on the business of a financial services provider requiring authorisation in terms of the Financial Advisory and Intermediary Services Act, 2002 (Act 37 of 2002), to provide advice or intermediary services in respect of the investment of any financial product (but excluding a non-life insurance policy, reinsurance business as defined in the Insurance Act, 2017 (Act 18 of 2017) and the business of a medical scheme as defined in section 1(1) of the Medical Schemes Act, 1998 (Act 131 of 1998))."
+
+Item 12's exclusions are non-life insurance, reinsurance, and medical schemes — not "Insurance Act class descriptors" as Phase 0 §3.3 characterised.
+
+**Joint Standard 1 of 2024 (PA + FSCA — Outsourcing by Insurers)** — verified via primary PDF on resbank.co.za. Effective 1 December 2024. Repeals Prudential Standard GOI 5 (JS s.12). Legislative basis: FSR Act 9/2017 s.107 read with ss.105, 106, 108(1)(k).
+
+Key content:
+- s.2 — "material function" definition; no stand-alone definition of "outsourcing" (takes FSR Act / Insurance Act assigned meaning).
+- s.3.2 — applies only to outsourcing of material functions.
+- s.5.7(b) verbatim: "not result in any function or activity in respect of which commission or a binder fee is payable being remunerated again." **This is an anti-double-dipping rule, not a wholesale binder carve-out.** A UMA can hold both a binder (Reg 6) and a material outsourcing (JS 1/2024); the same activity cannot be paid twice.
+- s.5.8 — non-delegation: "An insurer retains responsibility and accountability for all regulatory obligations relating to a function or activity, whether or not such function or activity is outsourced."
+- s.7.2 — senior-management and control-functions are automatic material-function carveins.
+- s.7.5(d) — service-provider key persons must meet Prudential Standard GOI 4 fit-and-proper.
+- s.8.1 — 30-day pre-entry notice to the Authorities.
+- s.9.1 — 20-item mandatory contents of an outsourcing agreement (parallel but broader than Reg 6.3(1) for binders): duration, service level, risk controls, remuneration, reporting, monitoring, reviews, data-access, confidentiality, sub-contracting, IP, BCP, inspection access for insurer and Authorities, termination triggers, indemnity, warranties/insurance, dispute resolution, run-off.
+- s.10.6 — 7-day post-termination notification.
+- s.11.3 — pre-existing arrangements have 24 months or on renewal/renegotiation, whichever first.
+
+**Proposal #49 (`OutsourcingArrangement` entity) is justified by actual content**, not merely by the Standard's existence. Distinct contractual-content list, distinct notification regime, distinct materiality gate, distinct F&P flow-through, distinct repeal lineage. s.5.7(b) *presupposes* `OutsourcingArrangement` and `Binder` are separately modelled — the anti-double-dipping rule cannot be stated otherwise. Proposal #49 recommended to **v0.2**.
+
+### 10.3. Still-outstanding primary sources
+
+- **FAIS Notice 86/2018** — FSCA URL still 404. 2-year RE5 deadline, 6-year DOFA cap, and written supervision-agreement requirement remain secondary-sourced (Skillfully, Moonstone). Need Sabinet / Greg's Gazette paid retrieval or direct request to FSCA Legal.
+- **FIC Revised Guidance Note 7A (1 September 2025)** — fic.gov.za blocks the research environment at TCP level. Secondary sources consistent on effective date and DPEP/FPEP/PIP terminology; specific insurance-sector paragraphs not primary-verified.
+- **Original GG 41321 scan of BN 194** — not reachable from public sources. Masthead and Moonstone/Sabinet consolidations both incorporate BN 707/2020. **BN 194 s.40(1)(a)(i) was substituted by BN 707/2020**; pre-26-June-2020 wording is not in either consolidation.
+
+Items (2), (3), (4), (7) resolved this pass. Item (6) retracted (see §10.1(c)). Items (9)–(12) (gated packs) remain direct-request only.
