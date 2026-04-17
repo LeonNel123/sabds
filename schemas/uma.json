@@ -109,10 +109,6 @@
           "type": "boolean",
           "description": "Per SAUMA Code item 11: the UMA only offers advice and services within areas permitted by its contracts with insurers."
         },
-        "tcfSixOutcomesAttested": {
-          "type": "boolean",
-          "description": "Per SAUMA Code item 12: adherence to the Treating Customers Fairly six outcomes."
-        },
         "attestationDate": { "$ref": "./common.json#/$defs/IsoDate" },
         "attestingCredentialRef": { "$ref": "./common.json#/$defs/CredentialReference" }
       }

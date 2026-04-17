@@ -374,6 +374,29 @@
               "controlMechanism": {
                 "type": "string",
                 "enum": ["direct-shareholding", "indirect-shareholding", "voting-rights", "other-control"]
+              },
+              "verification": {
+                "type": "object",
+                "description": "Verification evidence for the beneficial-owner identity per FIC Act s.21B and FIC GN 7 §1408, §1453. The accountable institution must record its verification approach in its RMCP.",
+                "additionalProperties": false,
+                "properties": {
+                  "verificationMethod": {
+                    "type": "string",
+                    "enum": [
+                      "document-review",
+                      "independent-data-source",
+                      "self-declaration-plus-corroboration",
+                      "other"
+                    ]
+                  },
+                  "verificationDate": { "$ref": "#/$defs/IsoDate" },
+                  "verifyingAccountableInstitution": {
+                    "type": "string",
+                    "description": "Name or URN of the accountable institution that performed the BO verification."
+                  },
+                  "verificationEvidenceHash": { "$ref": "#/$defs/DocumentHash" },
+                  "attestingCredentialRef": { "$ref": "#/$defs/CredentialReference" }
+                }
               }
             }
           }
@@ -416,12 +439,21 @@
           "type": "array",
           "items": { "type": "string" }
         },
+        "coverageScope": {
+          "type": "string",
+          "enum": ["directors-only", "all-staff", "specified-persons"],
+          "description": "Who is covered by the policy. Per FSCA BN 123/2009 minimums and BN 194 fit-and-proper expectations, counterparties materially care whether cover extends to all staff or only to directors."
+        },
+        "specifiedPersonsDescription": {
+          "type": "string",
+          "description": "Populated when coverageScope is 'specified-persons' — describes the named or class-defined insureds."
+        },
         "attestingCredentialRef": { "$ref": "#/$defs/CredentialReference" }
       }
     },
     "KycStatus": {
       "type": "object",
-      "description": "FICA / AML / sanctions screening state.",
+      "description": "FICA / AML / sanctions screening state produced by an accountable institution performing CDD on the entity. FIC Act s.21C + FIC Guidance Note 7 §127-130: CDD is risk-driven and ongoing, not calendar-cadence; the refresh model below replaces the old 'date of last review' primitive. Politically-exposed-person terminology aligned to FIC Act ss.21F-21H as amended by GLA Act 22/2022.",
       "additionalProperties": false,
       "properties": {
         "riskRating": {
@@ -432,24 +464,90 @@
           "type": "string",
           "description": "Name or URN of the accountable institution."
         },
-        "lastReviewDate": { "$ref": "#/$defs/IsoDate" },
-        "nextReviewDate": { "$ref": "#/$defs/IsoDate" },
+        "accountableInstitutionScheduleItem": {
+          "type": "integer",
+          "enum": [8, 12],
+          "description": "FIC Act Schedule 1 item number under which the accountable institution operates, per GG 47596 GN 2800 (29 November 2022, effective 19 December 2022). Item 8: life insurance business (carve-out: reinsurance). Item 12: FAIS-authorised FSP providing advice or intermediary services on investment products (carve-outs: non-life insurance, reinsurance, medical schemes)."
+        },
+        "lastCddRefreshDate": {
+          "$ref": "#/$defs/IsoDate",
+          "description": "Date the accountable institution last performed a CDD refresh on this entity. Replaces the pre-v0.2 'lastReviewDate' field which was not a FICA primitive."
+        },
+        "nextCddRefreshTrigger": {
+          "type": "string",
+          "description": "Human-readable description of the event that will trigger the next CDD refresh. Can be calendar-based ('annual high-risk review'), event-driven ('on policy renewal'), or rating-change-driven. Per GN 7 §129, the cycle 'must be determined on the basis of the accountable institution's understanding of ML/TF risks'."
+        },
         "sanctionsScreening": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
             "lastRunDate": { "$ref": "#/$defs/IsoDate" },
             "vendor": { "type": "string" },
-            "result": { "type": "string", "enum": ["clear", "review-required", "hit"] }
+            "result": { "type": "string", "enum": ["clear", "review-required", "hit"] },
+            "listVersionDate": {
+              "$ref": "#/$defs/IsoDate",
+              "description": "Publication date of the UN Security Council / domestic targeted-financial-sanctions list checked against. Per FIC Act s.26A and FIC GN 7 §194-195, a 'clear' result is only meaningful relative to a named list version."
+            },
+            "listVersionId": {
+              "type": "string",
+              "description": "Optional identifier of the list snapshot used (e.g. vendor-issued snapshot id)."
+            }
           }
         },
-        "pepScreening": {
+        "dpepScreening": {
           "type": "object",
+          "description": "Screening for Domestic Politically Exposed Person status per FIC Act s.21G as amended by GLA Act 22/2022 s.26 and Schedule 3A. Per FIC PCC 51 §1.8, DPEP status is not automatically high-risk — risk is assessed per-relationship.",
           "additionalProperties": false,
           "properties": {
             "lastRunDate": { "$ref": "#/$defs/IsoDate" },
             "vendor": { "type": "string" },
-            "result": { "type": "string", "enum": ["no-pep", "pep-identified", "review-required"] }
+            "result": { "type": "string", "enum": ["no-dpep", "dpep-identified", "review-required"] },
+            "riskAssessmentOutcome": { "type": "string", "enum": ["low", "medium", "high"] }
+          }
+        },
+        "fpepScreening": {
+          "type": "object",
+          "description": "Screening for Foreign Politically Exposed Person status per FIC Act s.21F as amended by GLA Act 22/2022 s.25 and Schedule 3B. Per FIC PCC 51 §1.7, FPEP status inherently presents a higher ML/TF risk and triggers EDD.",
+          "additionalProperties": false,
+          "properties": {
+            "lastRunDate": { "$ref": "#/$defs/IsoDate" },
+            "vendor": { "type": "string" },
+            "result": { "type": "string", "enum": ["no-fpep", "fpep-identified", "review-required"] }
+          }
+        },
+        "pipScreening": {
+          "type": "object",
+          "description": "Screening for Prominent Influential Person status per FIC Act Schedule 3C inserted by GLA Act 22/2022 s.53. A PIP is a chairperson of the board, chairperson of the audit committee, executive officer, or CFO of a company providing goods or services to an organ of state above a ministerial-threshold transaction value.",
+          "additionalProperties": false,
+          "properties": {
+            "lastRunDate": { "$ref": "#/$defs/IsoDate" },
+            "vendor": { "type": "string" },
+            "result": { "type": "string", "enum": ["no-pip", "pip-identified", "review-required"] },
+            "riskAssessmentOutcome": { "type": "string", "enum": ["low", "medium", "high"] }
+          }
+        },
+        "immediateFamilyOrCloseAssociateFlag": {
+          "type": "boolean",
+          "description": "Per FIC Act s.21H as amended by GLA Act 22/2022 s.27: ss.21F and 21G apply to immediate family members and known close associates of FPEPs, DPEPs, and PIPs. True where the subject is an immediate family member or known close associate of someone in any of those categories."
+        },
+        "eddApplied": {
+          "type": "object",
+          "description": "Per FIC Act ss.21F, 21G, 21H and FIC PCC 51 §2.14: enhanced due diligence applied to higher-risk clients (FPEP-inherently, DPEP/PIP when assessed high-risk, high-risk rating, cross-border factor, or other).",
+          "additionalProperties": false,
+          "properties": {
+            "applied": { "type": "boolean" },
+            "reasonCode": {
+              "type": "string",
+              "enum": [
+                "fpep-status",
+                "dpep-high-risk-assessment",
+                "pip-high-risk-assessment",
+                "high-risk-rating",
+                "cross-border-factor",
+                "other"
+              ]
+            },
+            "appliedDate": { "$ref": "#/$defs/IsoDate" }
           }
         },
         "attestingCredentialRef": { "$ref": "#/$defs/CredentialReference" }
@@ -534,7 +632,12 @@
         "directCollectionCapabilityAttested": {
           "type": "boolean",
           "description": "Per FSCA Ins Notice 19/20 of 2020. Only relevant where the entity collects premiums directly on behalf of insurers."
-        }
+        },
+        "tcfSixOutcomesAttested": {
+          "type": "boolean",
+          "description": "Attestation of compliance with the six Treating Customers Fairly outcomes under the Policyholder Protection Rules (PPR) and the FSCA TCF framework. Applies to every FSP-like entity (Broker, UMA, Insurer)."
+        },
+        "tcfAttestationDate": { "$ref": "#/$defs/IsoDate" }
       }
     },
     "RepresentativeEntry": {
