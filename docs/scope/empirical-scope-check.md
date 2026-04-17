@@ -1,6 +1,6 @@
 # Empirical scope check: SA broker onboarding pack
 
-**Status:** Working document, v0.1
+**Status:** Working document, v0.2 (original desk-based matrix v0.1 preserved; Phase 0 validation results and primary-source updates appended as §10)
 **Last updated:** 2026-04-17
 **Purpose:** Validate that the PRD Section 5 scope is grounded in what SA insurers, UMAs, and Lloyd's SA actually demand today, not what we wish they demanded. Every field in the SABDS core schema must trace to at least one row in this document.
 

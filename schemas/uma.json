@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.sabds.org/v0.1/uma.json",
+  "$id": "https://schemas.sabds.org/v0.2/uma.json",
   "title": "SABDS Underwriting Management Agency (UMA)",
   "description": "A South African Underwriting Management Agency — a specialist intermediary granted binder and/or outsourcing authority by an insurer to perform delegated underwriting functions on the insurer's behalf (quoting, premium determination, wording determination within agreed parameters, claims settlement). UMAs are registered FSPs under FAIS and regulated as binder holders under Part 6 of the LT/ST Insurance Regulations. Per ADR-006, UMA is a distinct SABDS entity, not a Broker subtype. Per Insurance Regs Reg 6.2(1) an insurer's binder counterparty may only be (a) a non-mandated intermediary, (b) an underwriting manager, or (c) an administrative FSP — this schema models (b).",
   "type": "object",
@@ -22,48 +22,86 @@
     },
     "schemaVersion": {
       "type": "string",
-      "const": "0.1"
+      "const": "0.2"
     },
-    "recordMetadata": { "$ref": "./common.json#/$defs/RecordMetadata" },
-    "legalEntity": { "$ref": "./common.json#/$defs/LegalEntity" },
-    "fspRegistration": { "$ref": "./common.json#/$defs/FspRegistration" },
-    "ownership": { "$ref": "./common.json#/$defs/Ownership" },
+    "recordMetadata": {
+      "$ref": "./common.json#/$defs/RecordMetadata"
+    },
+    "legalEntity": {
+      "$ref": "./common.json#/$defs/LegalEntity"
+    },
+    "fspRegistration": {
+      "$ref": "./common.json#/$defs/FspRegistration"
+    },
+    "ownership": {
+      "$ref": "./common.json#/$defs/Ownership"
+    },
     "professionalIndemnity": {
       "type": "array",
       "description": "Active PI, Fidelity, Cyber, Crime, and D&O cover policies held by the UMA.",
-      "items": { "$ref": "./common.json#/$defs/ProfessionalIndemnityItem" }
+      "items": {
+        "$ref": "./common.json#/$defs/ProfessionalIndemnityItem"
+      }
     },
-    "kycStatus": { "$ref": "./common.json#/$defs/KycStatus" },
-    "financialStability": { "$ref": "./common.json#/$defs/FinancialStability" },
+    "kycStatus": {
+      "$ref": "./common.json#/$defs/KycStatus"
+    },
+    "financialStability": {
+      "$ref": "./common.json#/$defs/FinancialStability"
+    },
     "bankDetails": {
       "type": "array",
       "description": "Bank accounts relevant to insurer payments and premium handling.",
-      "items": { "$ref": "./common.json#/$defs/BankAccount" }
+      "items": {
+        "$ref": "./common.json#/$defs/BankAccount"
+      }
     },
-    "beeStatus": { "$ref": "./common.json#/$defs/BeeStatus" },
-    "operationalCapabilities": { "$ref": "./common.json#/$defs/OperationalCapabilities" },
-    "lloydsCoverholderExtension": { "$ref": "./common.json#/$defs/LloydsCoverholderExtension" },
+    "beeStatus": {
+      "$ref": "./common.json#/$defs/BeeStatus"
+    },
+    "operationalCapabilities": {
+      "$ref": "./common.json#/$defs/OperationalCapabilities"
+    },
+    "lloydsCoverholderExtension": {
+      "$ref": "./common.json#/$defs/LloydsCoverholderExtension"
+    },
     "representatives": {
       "type": "array",
       "description": "URN references to Person records for this UMA's KIs and Reps. Person details live in the Person schema.",
-      "items": { "$ref": "./common.json#/$defs/RepresentativeEntry" }
+      "items": {
+        "$ref": "./common.json#/$defs/RepresentativeEntry"
+      }
     },
     "insurersOfRecord": {
       "type": "array",
       "description": "Insurers that have granted this UMA a binder or outsourcing authority. A UMA typically writes for one or a small number of insurers; Insurance Regs Reg 6.2(5) requires written multi-insurer consent where the UMA holds binders with multiple insurers for the same class of policies (captured in `multiInsurerConsent` below).",
       "items": {
         "type": "object",
-        "required": ["insurerUrn"],
+        "required": [
+          "insurerUrn"
+        ],
         "additionalProperties": false,
         "properties": {
-          "insurerUrn": { "$ref": "./common.json#/$defs/SabdsUrn" },
-          "insurerDisplayName": { "type": "string" },
+          "insurerUrn": {
+            "$ref": "./common.json#/$defs/SabdsUrn"
+          },
+          "insurerDisplayName": {
+            "type": "string"
+          },
           "relationshipType": {
             "type": "string",
-            "enum": ["binder-only", "outsourcing-only", "binder-and-outsourcing"]
+            "enum": [
+              "binder-only",
+              "outsourcing-only",
+              "binder-and-outsourcing"
+            ]
           },
-          "effectiveDate": { "$ref": "./common.json#/$defs/IsoDate" },
-          "terminationDate": { "$ref": "./common.json#/$defs/IsoDate" }
+          "effectiveDate": {
+            "$ref": "./common.json#/$defs/IsoDate"
+          },
+          "terminationDate": {
+            "$ref": "./common.json#/$defs/IsoDate"
+          }
         }
       }
     },
@@ -74,10 +112,14 @@
       "properties": {
         "primaryClassesOfBusiness": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "description": "Class-of-business codes or free-text class labels."
         },
-        "specialisationDescription": { "type": "string" }
+        "specialisationDescription": {
+          "type": "string"
+        }
       }
     },
     "cellCaptiveStructure": {
@@ -85,9 +127,15 @@
       "description": "Populated where this UMA operates within a cell-captive structure. Common for Compass-Insurance-hosted UMAs in the SA market.",
       "additionalProperties": false,
       "properties": {
-        "cellCaptiveHostInsurerUrn": { "$ref": "./common.json#/$defs/SabdsUrn" },
-        "cellCaptiveHostDisplayName": { "type": "string" },
-        "cellReference": { "type": "string" }
+        "cellCaptiveHostInsurerUrn": {
+          "$ref": "./common.json#/$defs/SabdsUrn"
+        },
+        "cellCaptiveHostDisplayName": {
+          "type": "string"
+        },
+        "cellReference": {
+          "type": "string"
+        }
       }
     },
     "saumaAttestations": {
@@ -95,8 +143,12 @@
       "description": "Attestations required by the SAUMA Code of Conduct for SAUMA-member UMAs. Items reference the Code of Conduct clauses.",
       "additionalProperties": false,
       "properties": {
-        "saumaMembershipActive": { "type": "boolean" },
-        "saumaMembershipStartDate": { "$ref": "./common.json#/$defs/IsoDate" },
+        "saumaMembershipActive": {
+          "type": "boolean"
+        },
+        "saumaMembershipStartDate": {
+          "$ref": "./common.json#/$defs/IsoDate"
+        },
         "insurerDisclosureAtBindingAttested": {
           "type": "boolean",
           "description": "Per SAUMA Code item 3: on effecting cover, the UMA discloses to the independent intermediary and insured the name of the insurer concerned and the policy/certificate number."
@@ -109,8 +161,12 @@
           "type": "boolean",
           "description": "Per SAUMA Code item 11: the UMA only offers advice and services within areas permitted by its contracts with insurers."
         },
-        "attestationDate": { "$ref": "./common.json#/$defs/IsoDate" },
-        "attestingCredentialRef": { "$ref": "./common.json#/$defs/CredentialReference" }
+        "attestationDate": {
+          "$ref": "./common.json#/$defs/IsoDate"
+        },
+        "attestingCredentialRef": {
+          "$ref": "./common.json#/$defs/CredentialReference"
+        }
       }
     },
     "nonAssociationAttestation": {
@@ -118,8 +174,12 @@
       "description": "Per Insurance Regs Reg 6.2(3), an underwriting manager may not conduct any business with a mandated or non-mandated intermediary, or a representative of such, that is an associate of the UMA in relation to the same policy or policies of an insurer. The rule is a prohibition on conducting business, not merely a disclosure duty — disclosure of associations here is evidentiary of the substantive prohibition.",
       "additionalProperties": false,
       "properties": {
-        "nonAssociationAttested": { "type": "boolean" },
-        "attestationDate": { "$ref": "./common.json#/$defs/IsoDate" },
+        "nonAssociationAttested": {
+          "type": "boolean"
+        },
+        "attestationDate": {
+          "$ref": "./common.json#/$defs/IsoDate"
+        },
         "sameBusinessAssociationExists": {
           "type": "boolean",
           "description": "Must be false absent a Reg 6.5 exemption from the Authority. Where true, reg65ExemptionReference on the relevant associatedParties entry must be present."
@@ -129,11 +189,18 @@
           "description": "Parties with whom this UMA has an association. Each entry indicates the nature of the association and whether it creates a same-business overlap that would engage Reg 6.2(3).",
           "items": {
             "type": "object",
-            "required": ["partyUrn", "natureOfAssociation"],
+            "required": [
+              "partyUrn",
+              "natureOfAssociation"
+            ],
             "additionalProperties": false,
             "properties": {
-              "partyUrn": { "$ref": "./common.json#/$defs/SabdsUrn" },
-              "partyDisplayName": { "type": "string" },
+              "partyUrn": {
+                "$ref": "./common.json#/$defs/SabdsUrn"
+              },
+              "partyDisplayName": {
+                "type": "string"
+              },
               "natureOfAssociation": {
                 "type": "string",
                 "enum": [
@@ -145,7 +212,9 @@
                   "other"
                 ]
               },
-              "sameBusinessOverlapExists": { "type": "boolean" },
+              "sameBusinessOverlapExists": {
+                "type": "boolean"
+              },
               "reg65ExemptionReference": {
                 "type": "string",
                 "description": "Authority reference for any Reg 6.5 exemption granted in respect of the overlap."
@@ -164,18 +233,29 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["classOfBusiness", "consentingInsurerUrns"],
+            "required": [
+              "classOfBusiness",
+              "consentingInsurerUrns"
+            ],
             "additionalProperties": false,
             "properties": {
-              "classOfBusiness": { "type": "string" },
+              "classOfBusiness": {
+                "type": "string"
+              },
               "consentingInsurerUrns": {
                 "type": "array",
-                "items": { "$ref": "./common.json#/$defs/SabdsUrn" },
+                "items": {
+                  "$ref": "./common.json#/$defs/SabdsUrn"
+                },
                 "minItems": 1,
                 "description": "All insurers that have consented in writing. The list must include every insurer under whose binder the UMA writes this class."
               },
-              "consentDocumentHash": { "$ref": "./common.json#/$defs/DocumentHash" },
-              "consentDate": { "$ref": "./common.json#/$defs/IsoDate" }
+              "consentDocumentHash": {
+                "$ref": "./common.json#/$defs/DocumentHash"
+              },
+              "consentDate": {
+                "$ref": "./common.json#/$defs/IsoDate"
+              }
             }
           }
         }

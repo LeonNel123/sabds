@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.sabds.org/v0.1/outsourcing.json",
+  "$id": "https://schemas.sabds.org/v0.2/outsourcing.json",
   "title": "SABDS Outsourcing Arrangement",
   "description": "An outsourcing arrangement between an insurer and a service provider for a material function per Joint Standard 1 of 2024 (PA + FSCA, Outsourcing by Insurers, effective 1 December 2024, repealing Prudential Standard GOI 5). Distinct from Binder per ADR-007. JS 1/2024 s.5.7(b) anti-double-dipping rule presupposes Binder and OutsourcingArrangement are siblings: an activity for which a binder fee is payable under a parallel Binder may not also be remunerated under this arrangement.",
   "type": "object",
@@ -20,9 +20,11 @@
     },
     "schemaVersion": {
       "type": "string",
-      "const": "0.1"
+      "const": "0.2"
     },
-    "recordMetadata": { "$ref": "./common.json#/$defs/RecordMetadata" },
+    "recordMetadata": {
+      "$ref": "./common.json#/$defs/RecordMetadata"
+    },
     "insurerUrn": {
       "$ref": "./common.json#/$defs/SabdsUrn",
       "description": "The insurer outsourcing the material function."
@@ -33,7 +35,13 @@
     },
     "serviceProviderKind": {
       "type": "string",
-      "enum": ["underwriting-manager", "administrative-fsp", "broker", "insurer", "other"],
+      "enum": [
+        "underwriting-manager",
+        "administrative-fsp",
+        "broker",
+        "insurer",
+        "other"
+      ],
       "description": "Regulatory character of the service provider in this arrangement. Does not duplicate the SP's SABDS entity-type — one entity may play different roles in different outsourcing arrangements."
     },
     "materialFunctionDescription": {
@@ -54,26 +62,86 @@
       "description": "Attestation that the 20-item mandatory-contents list from JS 1/2024 s.9.1 is covered by the executed outsourcing agreement. Each flag maps to a paragraph of s.9.1.",
       "additionalProperties": false,
       "properties": {
-        "duration": { "type": "boolean", "description": "s.9.1(a) — duration / term of the arrangement." },
-        "typeAndFrequency": { "type": "boolean", "description": "s.9.1(b) — type and frequency of the activity." },
-        "serviceLevel": { "type": "boolean", "description": "s.9.1(c) — service-level commitments." },
-        "governanceAndRiskControls": { "type": "boolean", "description": "s.9.1(d) — governance and risk controls the SP must maintain." },
-        "legalCompliance": { "type": "boolean", "description": "s.9.1(e) — compliance with applicable laws." },
-        "remuneration": { "type": "boolean", "description": "s.9.1(f) — Rand value or calculation basis of remuneration." },
-        "reportingCadence": { "type": "boolean", "description": "s.9.1(g) — reporting frequency and form." },
-        "monitoring": { "type": "boolean", "description": "s.9.1(h) — monitoring arrangements." },
-        "periodicReviews": { "type": "boolean", "description": "s.9.1(i) — periodic reviews." },
-        "dataAccess": { "type": "boolean", "description": "s.9.1(j) — access to data including policyholder-monitoring data." },
-        "confidentialityAndDataSecurity": { "type": "boolean", "description": "s.9.1(k) — confidentiality, privacy, data security." },
-        "subContracting": { "type": "boolean", "description": "s.9.1(l) — sub-contracting rules." },
-        "ipOwnership": { "type": "boolean", "description": "s.9.1(m) — intellectual-property ownership." },
-        "businessContinuity": { "type": "boolean", "description": "s.9.1(n) — BCP including SP curatorship / insolvency continuity." },
-        "inspectionAccess": { "type": "boolean", "description": "s.9.1(o) — inspection access for the insurer AND for the Authorities." },
-        "terminationTriggers": { "type": "boolean", "description": "s.9.1(p) — termination triggers." },
-        "indemnityAndLiability": { "type": "boolean", "description": "s.9.1(q) — indemnity / liability." },
-        "warrantiesAndInsurance": { "type": "boolean", "description": "s.9.1(r) — warranties / insurance the SP must carry." },
-        "disputeResolution": { "type": "boolean", "description": "s.9.1(s) — dispute-resolution process." },
-        "terminationRunOffPeriod": { "type": "boolean", "description": "s.9.1(t) — reasonable termination / run-off period." }
+        "duration": {
+          "type": "boolean",
+          "description": "s.9.1(a) — duration / term of the arrangement."
+        },
+        "typeAndFrequency": {
+          "type": "boolean",
+          "description": "s.9.1(b) — type and frequency of the activity."
+        },
+        "serviceLevel": {
+          "type": "boolean",
+          "description": "s.9.1(c) — service-level commitments."
+        },
+        "governanceAndRiskControls": {
+          "type": "boolean",
+          "description": "s.9.1(d) — governance and risk controls the SP must maintain."
+        },
+        "legalCompliance": {
+          "type": "boolean",
+          "description": "s.9.1(e) — compliance with applicable laws."
+        },
+        "remuneration": {
+          "type": "boolean",
+          "description": "s.9.1(f) — Rand value or calculation basis of remuneration."
+        },
+        "reportingCadence": {
+          "type": "boolean",
+          "description": "s.9.1(g) — reporting frequency and form."
+        },
+        "monitoring": {
+          "type": "boolean",
+          "description": "s.9.1(h) — monitoring arrangements."
+        },
+        "periodicReviews": {
+          "type": "boolean",
+          "description": "s.9.1(i) — periodic reviews."
+        },
+        "dataAccess": {
+          "type": "boolean",
+          "description": "s.9.1(j) — access to data including policyholder-monitoring data."
+        },
+        "confidentialityAndDataSecurity": {
+          "type": "boolean",
+          "description": "s.9.1(k) — confidentiality, privacy, data security."
+        },
+        "subContracting": {
+          "type": "boolean",
+          "description": "s.9.1(l) — sub-contracting rules."
+        },
+        "ipOwnership": {
+          "type": "boolean",
+          "description": "s.9.1(m) — intellectual-property ownership."
+        },
+        "businessContinuity": {
+          "type": "boolean",
+          "description": "s.9.1(n) — BCP including SP curatorship / insolvency continuity."
+        },
+        "inspectionAccess": {
+          "type": "boolean",
+          "description": "s.9.1(o) — inspection access for the insurer AND for the Authorities."
+        },
+        "terminationTriggers": {
+          "type": "boolean",
+          "description": "s.9.1(p) — termination triggers."
+        },
+        "indemnityAndLiability": {
+          "type": "boolean",
+          "description": "s.9.1(q) — indemnity / liability."
+        },
+        "warrantiesAndInsurance": {
+          "type": "boolean",
+          "description": "s.9.1(r) — warranties / insurance the SP must carry."
+        },
+        "disputeResolution": {
+          "type": "boolean",
+          "description": "s.9.1(s) — dispute-resolution process."
+        },
+        "terminationRunOffPeriod": {
+          "type": "boolean",
+          "description": "s.9.1(t) — reasonable termination / run-off period."
+        }
       }
     },
     "notifications": {
@@ -98,11 +166,18 @@
           "description": "Per JS 1/2024 s.10.5, notify 'as soon as reasonably possible' of material developments (pending termination, material non-performance).",
           "items": {
             "type": "object",
-            "required": ["notificationDate", "summary"],
+            "required": [
+              "notificationDate",
+              "summary"
+            ],
             "additionalProperties": false,
             "properties": {
-              "notificationDate": { "$ref": "./common.json#/$defs/IsoDate" },
-              "summary": { "type": "string" }
+              "notificationDate": {
+                "$ref": "./common.json#/$defs/IsoDate"
+              },
+              "summary": {
+                "type": "string"
+              }
             }
           }
         }
@@ -117,8 +192,12 @@
           "type": "boolean",
           "description": "Attestation that SP key persons meet GOI 4 requirements."
         },
-        "attestationDate": { "$ref": "./common.json#/$defs/IsoDate" },
-        "attestingCredentialRef": { "$ref": "./common.json#/$defs/CredentialReference" }
+        "attestationDate": {
+          "$ref": "./common.json#/$defs/IsoDate"
+        },
+        "attestingCredentialRef": {
+          "$ref": "./common.json#/$defs/CredentialReference"
+        }
       }
     },
     "nonDelegationAcknowledgement": {
@@ -126,12 +205,16 @@
       "description": "Per JS 1/2024 s.5.8, the insurer retains responsibility and accountability for all regulatory obligations relating to a function, whether or not it is outsourced. This block records the insurer's acknowledgement of non-delegation.",
       "additionalProperties": false,
       "properties": {
-        "acknowledged": { "type": "boolean" },
+        "acknowledged": {
+          "type": "boolean"
+        },
         "acknowledgedByRole": {
           "type": "string",
           "description": "Role of the insurer officer making the acknowledgement, e.g. 'Chief Risk Officer'."
         },
-        "acknowledgementDate": { "$ref": "./common.json#/$defs/IsoDate" }
+        "acknowledgementDate": {
+          "$ref": "./common.json#/$defs/IsoDate"
+        }
       }
     },
     "binderLinkage": {
@@ -147,34 +230,59 @@
           "type": "boolean",
           "description": "Per JS 1/2024 s.5.7(b): attestation that remuneration under this arrangement does not cover any function for which a binder fee is separately payable under the linked binder."
         },
-        "attestationDate": { "$ref": "./common.json#/$defs/IsoDate" }
+        "attestationDate": {
+          "$ref": "./common.json#/$defs/IsoDate"
+        }
       }
     },
-    "effectiveDate": { "$ref": "./common.json#/$defs/IsoDate" },
+    "effectiveDate": {
+      "$ref": "./common.json#/$defs/IsoDate"
+    },
     "terminationDate": {
       "$ref": "./common.json#/$defs/IsoDate",
       "description": "Populated only when status is 'terminated'."
     },
     "reviewFrequency": {
       "type": "string",
-      "enum": ["annual", "semi-annual", "quarterly", "ad-hoc"]
+      "enum": [
+        "annual",
+        "semi-annual",
+        "quarterly",
+        "ad-hoc"
+      ]
     },
-    "lastReviewDate": { "$ref": "./common.json#/$defs/IsoDate" },
-    "nextReviewDate": { "$ref": "./common.json#/$defs/IsoDate" },
+    "lastReviewDate": {
+      "$ref": "./common.json#/$defs/IsoDate"
+    },
+    "nextReviewDate": {
+      "$ref": "./common.json#/$defs/IsoDate"
+    },
     "status": {
       "type": "string",
-      "enum": ["draft", "effective", "suspended", "terminated", "expired"]
+      "enum": [
+        "draft",
+        "effective",
+        "suspended",
+        "terminated",
+        "expired"
+      ]
     },
     "signedAgreementReference": {
       "type": "object",
       "description": "Reference to the executed outsourcing agreement.",
       "additionalProperties": false,
       "properties": {
-        "documentHash": { "$ref": "./common.json#/$defs/DocumentHash" },
-        "counterSignedDate": { "$ref": "./common.json#/$defs/IsoDate" },
+        "documentHash": {
+          "$ref": "./common.json#/$defs/DocumentHash"
+        },
+        "counterSignedDate": {
+          "$ref": "./common.json#/$defs/IsoDate"
+        },
         "signatories": {
           "type": "array",
-          "items": { "$ref": "./common.json#/$defs/PartyReference" }
+          "items": {
+            "$ref": "./common.json#/$defs/PartyReference"
+          }
         }
       }
     },
@@ -191,7 +299,9 @@
           "$ref": "./common.json#/$defs/IsoDate",
           "description": "The earlier of 1 December 2026 or the next renewal / renegotiation date."
         },
-        "complianceAchievedDate": { "$ref": "./common.json#/$defs/IsoDate" }
+        "complianceAchievedDate": {
+          "$ref": "./common.json#/$defs/IsoDate"
+        }
       }
     }
   }

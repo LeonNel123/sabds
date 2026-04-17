@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.sabds.org/v0.1/broker.json",
+  "$id": "https://schemas.sabds.org/v0.2/broker.json",
   "title": "SABDS Broker",
   "description": "A South African Financial Services Provider (FSP) authorised to provide advice and/or intermediary services under FAIS. This schema is the canonical representation of a broker entity for onboarding, due diligence, and ongoing verification between brokers and insurers/UMAs.",
   "type": "object",
@@ -22,32 +22,56 @@
     },
     "schemaVersion": {
       "type": "string",
-      "const": "0.1",
+      "const": "0.2",
       "description": "SABDS schema version this document conforms to."
     },
-    "recordMetadata": { "$ref": "./common.json#/$defs/RecordMetadata" },
-    "legalEntity": { "$ref": "./common.json#/$defs/LegalEntity" },
-    "fspRegistration": { "$ref": "./common.json#/$defs/FspRegistration" },
-    "ownership": { "$ref": "./common.json#/$defs/Ownership" },
+    "recordMetadata": {
+      "$ref": "./common.json#/$defs/RecordMetadata"
+    },
+    "legalEntity": {
+      "$ref": "./common.json#/$defs/LegalEntity"
+    },
+    "fspRegistration": {
+      "$ref": "./common.json#/$defs/FspRegistration"
+    },
+    "ownership": {
+      "$ref": "./common.json#/$defs/Ownership"
+    },
     "professionalIndemnity": {
       "type": "array",
       "description": "Active PI, Fidelity, Cyber, Crime, and D&O cover policies. Multiple entries allowed for layered cover.",
-      "items": { "$ref": "./common.json#/$defs/ProfessionalIndemnityItem" }
+      "items": {
+        "$ref": "./common.json#/$defs/ProfessionalIndemnityItem"
+      }
     },
-    "kycStatus": { "$ref": "./common.json#/$defs/KycStatus" },
-    "financialStability": { "$ref": "./common.json#/$defs/FinancialStability" },
+    "kycStatus": {
+      "$ref": "./common.json#/$defs/KycStatus"
+    },
+    "financialStability": {
+      "$ref": "./common.json#/$defs/FinancialStability"
+    },
     "bankDetails": {
       "type": "array",
       "description": "Bank accounts relevant to insurer/UMA payments.",
-      "items": { "$ref": "./common.json#/$defs/BankAccount" }
+      "items": {
+        "$ref": "./common.json#/$defs/BankAccount"
+      }
     },
-    "beeStatus": { "$ref": "./common.json#/$defs/BeeStatus" },
-    "operationalCapabilities": { "$ref": "./common.json#/$defs/OperationalCapabilities" },
-    "lloydsCoverholderExtension": { "$ref": "./common.json#/$defs/LloydsCoverholderExtension" },
+    "beeStatus": {
+      "$ref": "./common.json#/$defs/BeeStatus"
+    },
+    "operationalCapabilities": {
+      "$ref": "./common.json#/$defs/OperationalCapabilities"
+    },
+    "lloydsCoverholderExtension": {
+      "$ref": "./common.json#/$defs/LloydsCoverholderExtension"
+    },
     "representatives": {
       "type": "array",
       "description": "URN references to Person records for this FSP's KIs and Reps. Person details live in the Person schema.",
-      "items": { "$ref": "./common.json#/$defs/RepresentativeEntry" }
+      "items": {
+        "$ref": "./common.json#/$defs/RepresentativeEntry"
+      }
     }
   }
 }
