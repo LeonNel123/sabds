@@ -7,11 +7,21 @@
     "SabdsUrn": {
       "type": "string",
       "description": "A SABDS URN identifier. Format: urn:sabds:{entityType}:{country}:{scheme}:{id}",
-      "pattern": "^urn:sabds:(broker|person|insurer|uma|appointment|binder|credential):.+$",
+      "pattern": "^urn:sabds:(broker|person|insurer|uma|appointment|binder|outsourcing|credential):.+$",
       "examples": [
         "urn:sabds:broker:ZA:fsp:12345",
         "urn:sabds:insurer:ZA:fsp:3416",
+        "urn:sabds:outsourcing:3416:45678:20260417",
         "urn:sabds:credential:018f0a12-7d4e-7c3a-b1e2-4a5f6c7d8e9f"
+      ]
+    },
+    "PersonUrn": {
+      "type": "string",
+      "description": "A SABDS Person URN. Per ADR-008, the digest is HMAC-SHA-256 with a per-issuer KMS-resident salt over the normalised SA-ID or passport number. The 'v1' segment identifies the algorithm bundle defined in ADR-008; future algorithm bundles use v2, v3, etc. The country segment names ZA for SA IDs and the passport's issuing country for passports.",
+      "pattern": "^urn:sabds:person:(ZA:za-id|[A-Z]{2}:passport):v1:[0-9a-f]{64}$",
+      "examples": [
+        "urn:sabds:person:ZA:za-id:v1:a7f3b2c1d4e5f6978899aabbccddeeff00112233445566778899aabbccddeeff",
+        "urn:sabds:person:GB:passport:v1:1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
       ]
     },
     "Did": {
@@ -285,7 +295,7 @@
           "required": ["personUrn"],
           "additionalProperties": false,
           "properties": {
-            "personUrn": { "$ref": "#/$defs/SabdsUrn" },
+            "personUrn": { "$ref": "#/$defs/PersonUrn" },
             "appointmentDate": { "$ref": "#/$defs/IsoDate" },
             "internalOrExternal": {
               "type": "string",
@@ -309,7 +319,7 @@
             "required": ["personUrn", "appointmentDate"],
             "additionalProperties": false,
             "properties": {
-              "personUrn": { "$ref": "#/$defs/SabdsUrn" },
+              "personUrn": { "$ref": "#/$defs/PersonUrn" },
               "role": {
                 "type": "string",
                 "enum": ["executive", "non-executive", "independent-non-executive"]
@@ -328,7 +338,7 @@
             "additionalProperties": false,
             "properties": {
               "holderPersonUrn": {
-                "$ref": "#/$defs/SabdsUrn",
+                "$ref": "#/$defs/PersonUrn",
                 "description": "If the shareholder is a natural person modelled in SABDS."
               },
               "holderEntityUrn": {
@@ -355,7 +365,7 @@
             "required": ["personUrn", "effectiveOwnershipPercentage"],
             "additionalProperties": false,
             "properties": {
-              "personUrn": { "$ref": "#/$defs/SabdsUrn" },
+              "personUrn": { "$ref": "#/$defs/PersonUrn" },
               "effectiveOwnershipPercentage": {
                 "type": "number",
                 "minimum": 0,
@@ -533,7 +543,7 @@
       "required": ["personUrn", "roleKind"],
       "additionalProperties": false,
       "properties": {
-        "personUrn": { "$ref": "#/$defs/SabdsUrn" },
+        "personUrn": { "$ref": "#/$defs/PersonUrn" },
         "roleKind": {
           "type": "string",
           "enum": ["key-individual", "representative", "key-individual-and-representative"]
