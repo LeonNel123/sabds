@@ -84,3 +84,17 @@ Each entity publishes its DID Document at a predictable location. The DID Docume
 - **Pure URN-only model.** Rejected — no cryptographic verifiability without a DID to resolve to key material.
 - **Use FSP number directly as identifier without any wrapping.** Rejected — no namespace, no country code, no forward compatibility.
 - **UUIDv4 for Credential identifiers.** Rejected in favour of UUIDv7 because the time-ordered property is useful for audit and pagination.
+
+## Revisions
+
+### 2026-04-17 — Person URN format refined in ADR-008
+
+**Trigger:** The "Follow-up work required" section above flagged the salted-hash algorithm for Person URNs as an ADR-candidate; that has now been completed.
+
+**Refinement:** The Person URN format in this ADR's URN table is refined by **ADR-008**:
+
+- Adds an explicit algorithm-version segment: `urn:sabds:person:ZA:za-id:v1:{64-hex}` and `urn:sabds:person:{countryAlpha2}:passport:v1:{64-hex}`.
+- Pins the hash primitive (HMAC-SHA-256 with 32-byte KMS-resident per-issuer salt), input normalisation rules, and migration semantics.
+- Makes explicit that cross-issuer Person matching pivots on `did:key`, not URN — a direct extension of this ADR's dual-identifier posture, not a contradiction of it.
+
+The URN table rows for Broker, Insurer, UMA, Appointment, Binder and Credential are unchanged. The Decision in this ADR is not reopened; ADR-008 fills in the algorithmic detail that this ADR explicitly left open.
