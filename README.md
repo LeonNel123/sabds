@@ -46,7 +46,7 @@ Every broker-to-insurer/UMA relationship in South Africa today involves the same
 | `binder.json` schema | v0.1 Valid | |
 | `person.json` schema | v0.1 Valid | KI/Rep/director/BO; BN 194, FAIS Notice 86/2018, FAIS Act s.14 fields; PersonUrn per ADR-008 |
 | `insurer.json` schema | Not started | |
-| `uma.json` schema | Not started | Distinct entity — see ADR-006 |
+| `uma.json` schema | v0.1 Valid | Distinct entity per ADR-006; SAUMA attestations, non-association (Reg 6.2(3)), multi-insurer consent (Reg 6.2(5)) |
 | `credential.json` schema | Not started | SD-JWT VC envelope + SABDS-specific claim types |
 | OpenAPI 3.1 description | Not started | |
 | AsyncAPI 3.0 description | Not started | |

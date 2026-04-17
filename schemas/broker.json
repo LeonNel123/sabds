@@ -43,37 +43,7 @@
     },
     "beeStatus": { "$ref": "./common.json#/$defs/BeeStatus" },
     "operationalCapabilities": { "$ref": "./common.json#/$defs/OperationalCapabilities" },
-    "lloydsCoverholderExtension": {
-      "type": "object",
-      "description": "Populated only if this broker is a Lloyd's coverholder or Open Market Correspondent.",
-      "additionalProperties": false,
-      "properties": {
-        "coverholderStatus": {
-          "type": "string",
-          "enum": ["approved", "pending", "suspended", "withdrawn"]
-        },
-        "atlasReference": { "type": "string" },
-        "sponsoringLloydsBroker": { "type": "string" },
-        "sponsoringManagingAgents": {
-          "type": "array",
-          "items": { "type": "string" }
-        },
-        "syndicates": {
-          "type": "array",
-          "items": { "type": "string" }
-        },
-        "classesOfBusinessApproved": {
-          "type": "array",
-          "items": { "type": "string" }
-        },
-        "territoriesApproved": {
-          "type": "array",
-          "items": { "$ref": "./common.json#/$defs/CountryCode" }
-        },
-        "coverholderUndertakingSignedDate": { "$ref": "./common.json#/$defs/IsoDate" },
-        "lastAnnualComplianceDate": { "$ref": "./common.json#/$defs/IsoDate" }
-      }
-    },
+    "lloydsCoverholderExtension": { "$ref": "./common.json#/$defs/LloydsCoverholderExtension" },
     "representatives": {
       "type": "array",
       "description": "URN references to Person records for this FSP's KIs and Reps. Person details live in the Person schema.",
