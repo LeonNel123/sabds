@@ -29,7 +29,15 @@
     },
     "insurerUrn": {
       "$ref": "./common.json#/$defs/SabdsUrn",
-      "description": "The insurer party to this appointment."
+      "description": "The insurer party to this appointment. The insurer carries the risk; where a UMA intermediates the distribution, the UMA is named in `umaUrn`."
+    },
+    "umaUrn": {
+      "$ref": "./common.json#/$defs/SabdsUrn",
+      "description": "Where the appointment is administered through a UMA on the insurer's behalf — the typical SA binder-driven distribution pattern — this field names the UMA. Compass-form evidence: the broker application is issued by the UMA ('Processed by / Underwriting Management Agency') and references the insurer of record. This field is populated in broker-UMA-insurer three-party arrangements; leave absent where the insurer transacts with the broker directly."
+    },
+    "umaProcessorPersonUrn": {
+      "$ref": "./common.json#/$defs/PersonUrn",
+      "description": "Optional: the UMA-side Key Individual or Representative who processed this appointment on the UMA's behalf. Compass-form convention ('Processed by (UMA staff member)')."
     },
     "relationshipType": {
       "type": "string",
@@ -44,7 +52,7 @@
     },
     "tripartiteParties": {
       "type": "array",
-      "description": "If this is a tripartite arrangement (e.g. insurer + admin + sub-broker), list the additional parties. The insurer must always be primary per post-2018 PPR.",
+      "description": "Additional parties to the appointment where the relationship is not purely bilateral between broker and insurer. Per post-2018 PPR, the insurer must always be a signatory even in sub-broker structures. A UMA intermediating the relationship should be recorded in `umaUrn`; the `underwriting-manager` role here is reserved for UMAs participating as an additional party (e.g. multi-UMA arrangements) beyond the primary UMA.",
       "items": {
         "type": "object",
         "required": ["partyUrn", "role"],
@@ -53,7 +61,7 @@
           "partyUrn": { "$ref": "./common.json#/$defs/SabdsUrn" },
           "role": {
             "type": "string",
-            "enum": ["administrator", "sub-broker", "cell-captive-owner", "other"]
+            "enum": ["administrator", "sub-broker", "underwriting-manager", "cell-captive-owner", "other"]
           },
           "roleDescription": { "type": "string" }
         }
