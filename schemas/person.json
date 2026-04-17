@@ -1,0 +1,371 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sabds.org/v0.1/person.json",
+  "title": "SABDS Person",
+  "description": "A natural person in SABDS, in the context of one FSP (the issuer of this record). Every issuer derives its own Person URN per ADR-008 using its own per-issuer KMS-resident salt; two issuers recording the same natural person produce two distinct Person URNs, matched cross-issuer via did:key when the person carries one (ADR-002).",
+  "type": "object",
+  "required": ["urn"],
+  "additionalProperties": false,
+  "properties": {
+    "urn": {
+      "$ref": "./common.json#/$defs/PersonUrn",
+      "description": "Canonical Person URN per ADR-008 (HMAC-SHA-256 with a KMS-resident per-issuer salt; v1 algorithm bundle)."
+    },
+    "did": {
+      "$ref": "./common.json#/$defs/Did",
+      "description": "Cryptographic controller identifier — typically did:key for a natural person per ADR-002. Optional: natural persons routinely do not run key material."
+    },
+    "schemaVersion": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "recordMetadata": { "$ref": "./common.json#/$defs/RecordMetadata" },
+    "identity": {
+      "type": "object",
+      "description": "Non-ID-based identity facts. The raw ID or passport number is never carried here — it is inside the salted-hash URN only.",
+      "required": ["fullName"],
+      "additionalProperties": false,
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "description": "Legal full name as it appears on the identity document."
+        },
+        "preferredName": { "type": "string" },
+        "dateOfBirth": {
+          "$ref": "./common.json#/$defs/IsoDate",
+          "description": "Optional. Carry only where the issuer has a lawful basis and operational need."
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["male", "female", "other", "unspecified"]
+        },
+        "nationality": {
+          "$ref": "./common.json#/$defs/CountryCode",
+          "description": "Primary nationality in ISO 3166-1 alpha-2."
+        },
+        "idType": {
+          "type": "string",
+          "enum": ["sa-id", "passport"],
+          "description": "The kind of ID whose salted hash is embedded in the URN. MUST be consistent with the URN's scheme segment."
+        },
+        "passportIssuingCountry": {
+          "$ref": "./common.json#/$defs/CountryCode",
+          "description": "Required when idType is passport. MUST match the country segment of the URN."
+        }
+      }
+    },
+    "roles": {
+      "type": "object",
+      "description": "Regulatory roles this person holds at the issuing FSP. One person may hold several simultaneously.",
+      "additionalProperties": false,
+      "properties": {
+        "keyIndividual": { "type": "boolean" },
+        "representative": { "type": "boolean" },
+        "complianceOfficer": { "type": "boolean" },
+        "director": { "type": "boolean" },
+        "beneficialOwner": { "type": "boolean" }
+      }
+    },
+    "firstAppointments": {
+      "type": "array",
+      "description": "Per-product first-authorisation dates at the issuing FSP, per BN 194 s.52(16). Drives the 24-month RE5 deadline (FAIS Notice 86 of 2018) and the 5-year experience-lapse test (BN 194 s.16).",
+      "items": {
+        "type": "object",
+        "required": ["productCategory", "firstAppointmentDate"],
+        "additionalProperties": false,
+        "properties": {
+          "productCategory": {
+            "type": "string",
+            "description": "FAIS category code, e.g. '1.6'."
+          },
+          "productSubCategory": { "type": "string" },
+          "classOfBusiness": {
+            "type": "string",
+            "description": "Class of business code per BN 194 Annexure Four."
+          },
+          "firstAppointmentDate": { "$ref": "./common.json#/$defs/IsoDate" }
+        }
+      }
+    },
+    "qualifications": {
+      "type": "array",
+      "description": "Recognised qualifications per BN 194 ss.22–24. For Category II/IIA/III FSPs and their KIs/Reps, s.24(2)(e) requires degree-level qualifications.",
+      "items": {
+        "type": "object",
+        "required": ["qualificationName", "institutionName"],
+        "additionalProperties": false,
+        "properties": {
+          "qualificationName": { "type": "string" },
+          "institutionName": { "type": "string" },
+          "nqfLevel": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "NQF level 1–10."
+          },
+          "awardDate": { "$ref": "./common.json#/$defs/IsoDate" },
+          "recognitionReference": {
+            "type": "string",
+            "description": "FSCA recognised-qualification list reference, where published."
+          },
+          "supportingEvidenceHash": { "$ref": "./common.json#/$defs/DocumentHash" },
+          "attestingCredentialRef": { "$ref": "./common.json#/$defs/CredentialReference" }
+        }
+      }
+    },
+    "regulatoryExaminations": {
+      "type": "array",
+      "description": "Regulatory-exam completions per BN 194 s.26 and Table A. s.26(6): the FSP, KI and Rep must successfully pass the applicable RE before their authorisation, approval or appointment. Note: FAIS Notice 86 of 2018 permits supervision-based deferral of RE5 for Reps for up to 24 months from Date of First Authorisation — that deferral lives on the `supervision` object, not here.",
+      "items": {
+        "type": "object",
+        "required": ["examCode", "outcome"],
+        "additionalProperties": false,
+        "properties": {
+          "examCode": {
+            "type": "string",
+            "enum": ["RE1", "RE3", "RE4", "RE5"]
+          },
+          "outcome": {
+            "type": "string",
+            "enum": ["pass", "fail", "pending"]
+          },
+          "completionDate": { "$ref": "./common.json#/$defs/IsoDate" },
+          "examBody": {
+            "type": "string",
+            "description": "e.g. Moonstone Business School, Insurance Institute of SA."
+          },
+          "attestingCredentialRef": { "$ref": "./common.json#/$defs/CredentialReference" }
+        }
+      }
+    },
+    "classOfBusinessTraining": {
+      "type": "array",
+      "description": "Class-of-business training per BN 194 ss.29(1)(a), 29(2). Required before a KI oversees or a Rep renders services in that class. s.30(a) requires the training to be recorded in the competence register within 15 days.",
+      "items": {
+        "type": "object",
+        "required": ["classOfBusiness", "trainingDate"],
+        "additionalProperties": false,
+        "properties": {
+          "classOfBusiness": {
+            "type": "string",
+            "description": "Class of business code per BN 194 Annexure Four."
+          },
+          "trainingProvider": { "type": "string" },
+          "trainingDate": { "$ref": "./common.json#/$defs/IsoDate" },
+          "recordedDate": {
+            "$ref": "./common.json#/$defs/IsoDate",
+            "description": "Per BN 194 s.30(a), within 15 days of training."
+          },
+          "supportingEvidenceHash": { "$ref": "./common.json#/$defs/DocumentHash" },
+          "retentionExpiryDate": {
+            "$ref": "./common.json#/$defs/IsoDate",
+            "description": "Per BN 194 s.30(b), 5-year retention."
+          },
+          "attestingCredentialRef": { "$ref": "./common.json#/$defs/CredentialReference" }
+        }
+      }
+    },
+    "productSpecificTraining": {
+      "type": "array",
+      "description": "Product-specific training per BN 194 ss.28(3), 29(1)(b). Required for Reps before rendering services on a product. s.28(3)(b) exempts KIs. Recorded per s.30(a) within 15 days.",
+      "items": {
+        "type": "object",
+        "required": ["product", "trainingDate"],
+        "additionalProperties": false,
+        "properties": {
+          "product": {
+            "type": "string",
+            "description": "Product identifier or description."
+          },
+          "productProvider": {
+            "type": "string",
+            "description": "Identifier of the insurer or UMA whose product the training covers."
+          },
+          "trainingProvider": { "type": "string" },
+          "trainingDate": { "$ref": "./common.json#/$defs/IsoDate" },
+          "recordedDate": { "$ref": "./common.json#/$defs/IsoDate" },
+          "supportingEvidenceHash": { "$ref": "./common.json#/$defs/DocumentHash" },
+          "retentionExpiryDate": { "$ref": "./common.json#/$defs/IsoDate" },
+          "attestingCredentialRef": { "$ref": "./common.json#/$defs/CredentialReference" }
+        }
+      }
+    },
+    "experience": {
+      "type": "array",
+      "description": "Per-product / per-category experience per BN 194 ss.14–21 and Annexure One. s.16: experience lapses when the representative has not rendered the particular financial service for five consecutive years.",
+      "items": {
+        "type": "object",
+        "required": ["productCategory", "experienceCommencedDate"],
+        "additionalProperties": false,
+        "properties": {
+          "productCategory": {
+            "type": "string",
+            "description": "FAIS category code, e.g. '1.6'."
+          },
+          "productSubCategory": { "type": "string" },
+          "experienceCommencedDate": { "$ref": "./common.json#/$defs/IsoDate" },
+          "lastActivityDate": {
+            "$ref": "./common.json#/$defs/IsoDate",
+            "description": "Most recent date on which the person rendered a service in this product. Drives the 5-year lapse test in BN 194 s.16."
+          },
+          "monthsOfExperience": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "supportingEvidenceHash": { "$ref": "./common.json#/$defs/DocumentHash" }
+        }
+      }
+    },
+    "cpdHistory": {
+      "type": "array",
+      "description": "CPD activity records per BN 194 ss.31–33. s.32(3)(c) requires supporting evidence for each activity. s.32(3)(e): 5-year retention. s.33(1) hours thresholds: 6/12/18 hours per cycle depending on subclass count. The CPD cycle runs 1 June – 31 May (BN 194 s.1 definition).",
+      "items": {
+        "type": "object",
+        "required": ["cycleStartDate", "activityTitle", "hoursAwarded"],
+        "additionalProperties": false,
+        "properties": {
+          "cycleStartDate": {
+            "$ref": "./common.json#/$defs/IsoDate",
+            "description": "CPD cycle start, always a 1 June date."
+          },
+          "activityTitle": { "type": "string" },
+          "accreditedProfessionalBody": {
+            "type": "string",
+            "description": "Professional body that accredited the activity."
+          },
+          "activityDate": { "$ref": "./common.json#/$defs/IsoDate" },
+          "hoursAwarded": {
+            "type": "number",
+            "minimum": 0
+          },
+          "verificationReference": {
+            "type": "string",
+            "description": "Reference issued by the accredited body to identify the activity."
+          },
+          "supportingEvidenceHash": { "$ref": "./common.json#/$defs/DocumentHash" },
+          "retentionExpiryDate": { "$ref": "./common.json#/$defs/IsoDate" },
+          "attestingCredentialRef": { "$ref": "./common.json#/$defs/CredentialReference" }
+        }
+      }
+    },
+    "cpdReductions": {
+      "type": "array",
+      "description": "CPD-hour reductions per BN 194 s.34. Permitted reasons are restricted to s.34(1)(a)–(c): maternity/paternity/adoption leave; long-term illness or disability; caring for a family member with long-term illness or disability. Recordkeeping duty at s.32(3)(d).",
+      "items": {
+        "type": "object",
+        "required": ["reasonCode", "periodStart", "periodEnd"],
+        "additionalProperties": false,
+        "properties": {
+          "reasonCode": {
+            "type": "string",
+            "enum": [
+              "maternity-paternity-adoption-leave",
+              "long-term-illness-or-disability",
+              "caring-for-family-with-illness-or-disability"
+            ]
+          },
+          "periodStart": { "$ref": "./common.json#/$defs/IsoDate" },
+          "periodEnd": { "$ref": "./common.json#/$defs/IsoDate" },
+          "hoursReduced": {
+            "type": "number",
+            "minimum": 0
+          },
+          "supportingEvidenceHash": { "$ref": "./common.json#/$defs/DocumentHash" }
+        }
+      }
+    },
+    "honestyIntegrityDisclosures": {
+      "type": "array",
+      "description": "Ongoing disclosure of honesty/integrity/good-standing information per BN 194 s.10. This is a continuous duty, not a periodic form; each disclosure is a dated event the FSP records.",
+      "items": {
+        "type": "object",
+        "required": ["disclosureDate", "disclosureKind"],
+        "additionalProperties": false,
+        "properties": {
+          "disclosureDate": { "$ref": "./common.json#/$defs/IsoDate" },
+          "disclosureKind": {
+            "type": "string",
+            "enum": [
+              "criminal-conviction",
+              "civil-judgment",
+              "regulatory-action",
+              "dismissal-for-misconduct",
+              "insolvency-or-sequestration-event",
+              "other-material-event"
+            ]
+          },
+          "summary": { "type": "string" },
+          "supportingEvidenceHash": { "$ref": "./common.json#/$defs/DocumentHash" },
+          "attestingCredentialRef": { "$ref": "./common.json#/$defs/CredentialReference" }
+        }
+      }
+    },
+    "supervision": {
+      "type": "object",
+      "description": "Supervision state per FAIS Notice 86 of 2018 (not BN 194). Populated only where the person is a Rep under supervision. The Notice caps supervision at 6 years from Date of First Authorisation and requires a written supervision agreement.",
+      "additionalProperties": false,
+      "properties": {
+        "underSupervision": { "type": "boolean" },
+        "supervisorPersonUrn": { "$ref": "./common.json#/$defs/PersonUrn" },
+        "supervisionAgreementHash": { "$ref": "./common.json#/$defs/DocumentHash" },
+        "supervisionStartDate": { "$ref": "./common.json#/$defs/IsoDate" },
+        "supervisionEndDate": {
+          "$ref": "./common.json#/$defs/IsoDate",
+          "description": "Date supervision ended — either the person passed RE5 or supervision was terminated."
+        },
+        "re5DeadlineDate": {
+          "$ref": "./common.json#/$defs/IsoDate",
+          "description": "Per FAIS Notice 86/2018: 24 months from Date of First Authorisation (DOFA) for the relevant product."
+        }
+      }
+    },
+    "solvencyStatus": {
+      "type": "object",
+      "description": "Solvency / liquidation / business-rescue status per BN 194 s.40(1)(a)(i)–(iii). s.40(1)(a)(i) was substituted by BN 707 of 26 June 2020; pre-26-June-2020 records carry the original wording.",
+      "additionalProperties": false,
+      "properties": {
+        "isUnrehabilitatedInsolvent": { "type": "boolean" },
+        "isUnderLiquidationOrProvisional": { "type": "boolean" },
+        "isUnderBusinessRescue": { "type": "boolean" },
+        "hasPendingInsolvencyProceedings": { "type": "boolean" },
+        "statusAsOf": { "$ref": "./common.json#/$defs/IsoDate" },
+        "supportingEvidenceHash": { "$ref": "./common.json#/$defs/DocumentHash" }
+      }
+    },
+    "debarmentHistory": {
+      "type": "array",
+      "description": "Debarment events per FAIS Act 37/2002 s.14 as substituted by FSR Act 9/2017 s.290 w.e.f. 1 April 2018. s.14(7) requires the FSCA to publish the central debarment register.",
+      "items": {
+        "type": "object",
+        "required": ["debarringFspUrn", "debarmentDate"],
+        "additionalProperties": false,
+        "properties": {
+          "debarringFspUrn": {
+            "$ref": "./common.json#/$defs/SabdsUrn",
+            "description": "The FSP that effected the debarment under s.14(1). Expected to be a broker or UMA URN in practice."
+          },
+          "debarmentDate": { "$ref": "./common.json#/$defs/IsoDate" },
+          "grounds": {
+            "type": "string",
+            "enum": [
+              "no-longer-fit-and-proper",
+              "material-contravention-of-FAIS",
+              "other"
+            ]
+          },
+          "groundsDetail": { "type": "string" },
+          "liftedDate": {
+            "$ref": "./common.json#/$defs/IsoDate",
+            "description": "Populated if the debarment has been lifted."
+          },
+          "fscaRegisterEntryReference": {
+            "type": "string",
+            "description": "Reference on the FSCA-published central debarment register per s.14(7)."
+          },
+          "supportingEvidenceHash": { "$ref": "./common.json#/$defs/DocumentHash" },
+          "attestingCredentialRef": { "$ref": "./common.json#/$defs/CredentialReference" }
+        }
+      }
+    }
+  }
+}

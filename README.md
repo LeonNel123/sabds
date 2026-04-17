@@ -44,7 +44,7 @@ Every broker-to-insurer/UMA relationship in South Africa today involves the same
 | `broker.json` schema | v0.1 Valid | Validates realistic test documents |
 | `appointment.json` schema | v0.1 Valid | |
 | `binder.json` schema | v0.1 Valid | |
-| `person.json` schema | Not started | Needed for KI/Rep modelling |
+| `person.json` schema | v0.1 Valid | KI/Rep/director/BO; BN 194, FAIS Notice 86/2018, FAIS Act s.14 fields; PersonUrn per ADR-008 |
 | `insurer.json` schema | Not started | |
 | `uma.json` schema | Not started | Distinct entity — see ADR-006 |
 | `credential.json` schema | Not started | SD-JWT VC envelope + SABDS-specific claim types |
