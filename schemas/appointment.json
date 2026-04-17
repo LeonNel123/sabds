@@ -22,16 +22,7 @@
       "type": "string",
       "const": "0.1"
     },
-    "recordMetadata": {
-      "type": "object",
-      "required": ["createdAt", "updatedAt"],
-      "additionalProperties": false,
-      "properties": {
-        "createdAt": { "$ref": "./common.json#/$defs/IsoDateTime" },
-        "updatedAt": { "$ref": "./common.json#/$defs/IsoDateTime" },
-        "sourceSystem": { "type": "string" }
-      }
-    },
+    "recordMetadata": { "$ref": "./common.json#/$defs/RecordMetadata" },
     "brokerUrn": {
       "$ref": "./common.json#/$defs/SabdsUrn",
       "description": "The broker party to this appointment."

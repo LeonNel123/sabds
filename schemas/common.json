@@ -178,6 +178,368 @@
           "description": "Where to fetch the actual SD-JWT VC for verification."
         }
       }
+    },
+    "RecordMetadata": {
+      "type": "object",
+      "description": "Provenance of this record — not the entity or relationship it describes.",
+      "required": ["createdAt", "updatedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "createdAt": { "$ref": "#/$defs/IsoDateTime" },
+        "updatedAt": { "$ref": "#/$defs/IsoDateTime" },
+        "sourceSystem": {
+          "type": "string",
+          "description": "Identifier of the system producing this record."
+        }
+      }
+    },
+    "LegalEntity": {
+      "type": "object",
+      "description": "Company-registration facts about a South African legal entity (broker, UMA, insurer).",
+      "required": [
+        "legalName",
+        "entityType",
+        "countryOfIncorporation",
+        "cipcNumber"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "legalName": {
+          "type": "string",
+          "description": "Registered legal name per CIPC."
+        },
+        "tradingNames": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Any trading names or brand names the entity operates under."
+        },
+        "entityType": { "$ref": "#/$defs/LegalEntityType" },
+        "countryOfIncorporation": { "$ref": "#/$defs/CountryCode" },
+        "cipcNumber": {
+          "type": "string",
+          "description": "CIPC company registration number.",
+          "pattern": "^[0-9]{4}/[0-9]{6,7}/[0-9]{2}$",
+          "examples": ["2015/123456/07"]
+        },
+        "incorporationDate": { "$ref": "#/$defs/IsoDate" },
+        "taxReference": {
+          "type": "string",
+          "description": "SARS income-tax reference number."
+        },
+        "vatNumber": {
+          "type": "string",
+          "description": "SARS VAT registration number, if registered.",
+          "pattern": "^4[0-9]{9}$"
+        },
+        "addresses": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Address" },
+          "minItems": 1
+        },
+        "contactDetails": { "$ref": "#/$defs/ContactDetails" }
+      }
+    },
+    "FspRegistration": {
+      "type": "object",
+      "description": "FSCA authorisation under FAIS.",
+      "required": ["fspNumber", "category", "status", "authorisedCategories"],
+      "additionalProperties": false,
+      "properties": {
+        "fspNumber": { "$ref": "#/$defs/FspNumber" },
+        "category": { "$ref": "#/$defs/FspCategory" },
+        "status": { "$ref": "#/$defs/FspLicenceStatus" },
+        "authorisationDate": { "$ref": "#/$defs/IsoDate" },
+        "authorisedCategories": {
+          "type": "array",
+          "description": "FAIS product categories and sub-categories the FSP is authorised for.",
+          "items": {
+            "type": "object",
+            "required": ["category"],
+            "additionalProperties": false,
+            "properties": {
+              "category": {
+                "type": "string",
+                "description": "FAIS product category code.",
+                "examples": ["1.1", "1.2", "1.17", "1.20"]
+              },
+              "categoryName": {
+                "type": "string",
+                "description": "Human-readable description, e.g. 'Short-term Insurance Personal Lines'."
+              },
+              "subCategories": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "authorisationDate": { "$ref": "#/$defs/IsoDate" },
+              "conditions": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Any licence conditions attached to this category."
+              }
+            }
+          }
+        },
+        "complianceOfficer": {
+          "type": "object",
+          "description": "Appointed FAIS compliance officer for this FSP.",
+          "required": ["personUrn"],
+          "additionalProperties": false,
+          "properties": {
+            "personUrn": { "$ref": "#/$defs/SabdsUrn" },
+            "appointmentDate": { "$ref": "#/$defs/IsoDate" },
+            "internalOrExternal": {
+              "type": "string",
+              "enum": ["internal", "external"]
+            }
+          }
+        },
+        "licenceDocumentHash": { "$ref": "#/$defs/DocumentHash" }
+      }
+    },
+    "Ownership": {
+      "type": "object",
+      "description": "Ownership and control. Required for FICA and Binder-regulation non-association checks.",
+      "additionalProperties": false,
+      "properties": {
+        "directors": {
+          "type": "array",
+          "description": "Current directors.",
+          "items": {
+            "type": "object",
+            "required": ["personUrn", "appointmentDate"],
+            "additionalProperties": false,
+            "properties": {
+              "personUrn": { "$ref": "#/$defs/SabdsUrn" },
+              "role": {
+                "type": "string",
+                "enum": ["executive", "non-executive", "independent-non-executive"]
+              },
+              "appointmentDate": { "$ref": "#/$defs/IsoDate" },
+              "resignationDate": { "$ref": "#/$defs/IsoDate" }
+            }
+          }
+        },
+        "shareholders": {
+          "type": "array",
+          "description": "Registered shareholders and their holdings.",
+          "items": {
+            "type": "object",
+            "required": ["holderDisplayName", "sharePercentage"],
+            "additionalProperties": false,
+            "properties": {
+              "holderPersonUrn": {
+                "$ref": "#/$defs/SabdsUrn",
+                "description": "If the shareholder is a natural person modelled in SABDS."
+              },
+              "holderEntityUrn": {
+                "$ref": "#/$defs/SabdsUrn",
+                "description": "If the shareholder is another entity modelled in SABDS."
+              },
+              "holderDisplayName": {
+                "type": "string",
+                "description": "Name as it appears on the share register."
+              },
+              "sharePercentage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          }
+        },
+        "beneficialOwners": {
+          "type": "array",
+          "description": "Ultimate natural-person beneficial owners per FICA. Must include all persons holding >5%.",
+          "items": {
+            "type": "object",
+            "required": ["personUrn", "effectiveOwnershipPercentage"],
+            "additionalProperties": false,
+            "properties": {
+              "personUrn": { "$ref": "#/$defs/SabdsUrn" },
+              "effectiveOwnershipPercentage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "controlMechanism": {
+                "type": "string",
+                "enum": ["direct-shareholding", "indirect-shareholding", "voting-rights", "other-control"]
+              }
+            }
+          }
+        },
+        "holdingCompanyUrn": {
+          "$ref": "#/$defs/SabdsUrn",
+          "description": "Parent entity, if part of a group."
+        }
+      }
+    },
+    "ProfessionalIndemnityItem": {
+      "type": "object",
+      "description": "A single PI, Fidelity, Cyber, Crime, or D&O cover policy held by an FSP.",
+      "required": ["coverType", "underwriterUrn", "limitOfIndemnityCents", "inceptionDate", "expiryDate"],
+      "additionalProperties": false,
+      "properties": {
+        "coverType": {
+          "type": "string",
+          "enum": ["professional-indemnity", "fidelity", "cyber", "crime-combined", "directors-and-officers"]
+        },
+        "underwriterUrn": {
+          "$ref": "#/$defs/SabdsUrn",
+          "description": "The insurer providing the cover."
+        },
+        "underwriterDisplayName": { "type": "string" },
+        "policyNumber": { "type": "string" },
+        "limitOfIndemnityCents": { "$ref": "#/$defs/ZarAmountCents" },
+        "deductibleCents": { "$ref": "#/$defs/ZarAmountCents" },
+        "retroactiveDate": {
+          "$ref": "#/$defs/IsoDate",
+          "description": "Recommended. Materially affects long-tail claims exposure for counterparties."
+        },
+        "inceptionDate": { "$ref": "#/$defs/IsoDate" },
+        "expiryDate": { "$ref": "#/$defs/IsoDate" },
+        "premiumCurrentUpToDate": {
+          "type": "boolean",
+          "description": "Whether premium is paid to date as at the record's updatedAt."
+        },
+        "materialExclusions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "attestingCredentialRef": { "$ref": "#/$defs/CredentialReference" }
+      }
+    },
+    "KycStatus": {
+      "type": "object",
+      "description": "FICA / AML / sanctions screening state.",
+      "additionalProperties": false,
+      "properties": {
+        "riskRating": {
+          "type": "string",
+          "enum": ["low", "medium", "high"]
+        },
+        "ratingAppliedBy": {
+          "type": "string",
+          "description": "Name or URN of the accountable institution."
+        },
+        "lastReviewDate": { "$ref": "#/$defs/IsoDate" },
+        "nextReviewDate": { "$ref": "#/$defs/IsoDate" },
+        "sanctionsScreening": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lastRunDate": { "$ref": "#/$defs/IsoDate" },
+            "vendor": { "type": "string" },
+            "result": { "type": "string", "enum": ["clear", "review-required", "hit"] }
+          }
+        },
+        "pepScreening": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lastRunDate": { "$ref": "#/$defs/IsoDate" },
+            "vendor": { "type": "string" },
+            "result": { "type": "string", "enum": ["no-pep", "pep-identified", "review-required"] }
+          }
+        },
+        "attestingCredentialRef": { "$ref": "#/$defs/CredentialReference" }
+      }
+    },
+    "FinancialStability": {
+      "type": "object",
+      "description": "Going-concern and solvency indicators.",
+      "additionalProperties": false,
+      "properties": {
+        "latestAuditedFinancialsDate": { "$ref": "#/$defs/IsoDate" },
+        "auditorDisplayName": { "type": "string" },
+        "auditorRegistrationNumber": { "type": "string" },
+        "auditOpinion": {
+          "type": "string",
+          "enum": ["unqualified", "qualified", "adverse", "disclaimer", "not-audited"]
+        },
+        "goingConcernAttested": { "type": "boolean" },
+        "solvencyAttested": { "type": "boolean" }
+      }
+    },
+    "BankAccount": {
+      "type": "object",
+      "description": "A bank account held by the entity. The full account number is exchanged out-of-band via a verified channel; SABDS carries a masked form only.",
+      "required": ["accountPurpose", "bankName", "accountHolderName"],
+      "additionalProperties": false,
+      "properties": {
+        "accountPurpose": {
+          "type": "string",
+          "enum": ["operating", "premium-trust", "commission-receiving"]
+        },
+        "bankName": { "type": "string" },
+        "branchCode": { "type": "string" },
+        "accountHolderName": {
+          "type": "string",
+          "description": "Must match the entity's legalName or a registered trading name."
+        },
+        "accountNumberMasked": {
+          "type": "string",
+          "description": "Last 4 digits only, rest masked."
+        },
+        "accountType": {
+          "type": "string",
+          "enum": ["current", "savings", "trust"]
+        },
+        "verificationDate": { "$ref": "#/$defs/IsoDate" },
+        "attestingCredentialRef": { "$ref": "#/$defs/CredentialReference" }
+      }
+    },
+    "BeeStatus": {
+      "type": "object",
+      "description": "Broad-Based Black Economic Empowerment status.",
+      "additionalProperties": false,
+      "properties": {
+        "contributorLevel": {
+          "oneOf": [
+            { "type": "integer", "minimum": 1, "maximum": 8 },
+            { "type": "string", "enum": ["non-compliant"] }
+          ]
+        },
+        "scorecardType": {
+          "type": "string",
+          "enum": ["generic", "qse", "eme"]
+        },
+        "verificationAgency": { "type": "string" },
+        "agencyAccreditationNumber": { "type": "string" },
+        "certificateIssueDate": { "$ref": "#/$defs/IsoDate" },
+        "certificateExpiryDate": { "$ref": "#/$defs/IsoDate" },
+        "blackOwnershipPercentage": { "type": "number", "minimum": 0, "maximum": 100 },
+        "blackWomenOwnershipPercentage": { "type": "number", "minimum": 0, "maximum": 100 },
+        "attestingCredentialRef": { "$ref": "#/$defs/CredentialReference" }
+      }
+    },
+    "OperationalCapabilities": {
+      "type": "object",
+      "description": "Post-PPR and Ins Notice 19/20 of 2020 operational attestations.",
+      "additionalProperties": false,
+      "properties": {
+        "policyAdminSystemInUse": { "type": "string" },
+        "businessContinuityPlanInPlace": { "type": "boolean" },
+        "popiaComplianceAttested": { "type": "boolean" },
+        "directCollectionCapabilityAttested": {
+          "type": "boolean",
+          "description": "Per FSCA Ins Notice 19/20 of 2020. Only relevant where the entity collects premiums directly on behalf of insurers."
+        }
+      }
+    },
+    "RepresentativeEntry": {
+      "type": "object",
+      "description": "A reference from an FSP to a Person acting as a Key Individual or Representative. Person details live in the Person schema.",
+      "required": ["personUrn", "roleKind"],
+      "additionalProperties": false,
+      "properties": {
+        "personUrn": { "$ref": "#/$defs/SabdsUrn" },
+        "roleKind": {
+          "type": "string",
+          "enum": ["key-individual", "representative", "key-individual-and-representative"]
+        },
+        "active": { "type": "boolean" }
+      }
     }
   }
 }
