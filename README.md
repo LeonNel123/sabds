@@ -46,7 +46,7 @@ Every broker-to-insurer/UMA relationship in South Africa today involves the same
 | `binder.json` schema | v0.1 Valid | |
 | `person.json` schema | Not started | Needed for KI/Rep modelling |
 | `insurer.json` schema | Not started | |
-| `uma.json` schema | Not started | Probably a Broker subtype, not separate |
+| `uma.json` schema | Not started | Distinct entity — see ADR-006 |
 | `credential.json` schema | Not started | SD-JWT VC envelope + SABDS-specific claim types |
 | OpenAPI 3.1 description | Not started | |
 | AsyncAPI 3.0 description | Not started | |
