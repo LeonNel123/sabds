@@ -4,6 +4,8 @@
 **Branch:** `scope/phase-0-validation`
 **Scope:** Triage of the 48 field proposals and 1 entity proposal (49 items total) surfaced in the Phase 0 validation results (`empirical-scope-check.md` §8), revised in light of the primary-source update (`empirical-scope-check.md` §10).
 
+> **Post-v0.2.0 status (2026-04-18):** This document records the *triage decision* for each proposal at Phase 0. For the *delivered* status of each item against the v0.2.0 release, see `docs/releases/v0.2.md`. The v0.2 target items were all landed during the v0.2 release cycle; Defer v1.0 items that depend on entities or conformance-suite work remain deferred.
+
 ## Dispositions
 
 - **v0.2** — land in the next minor release. Additive under Charter §6.2 (or free-to-rename pre-1.0). Has a primary-source citation or a load-bearing design justification.

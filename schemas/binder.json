@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.sabds.org/v0.2/binder.json",
   "title": "SABDS Binder",
-  "description": "A binder agreement granting delegated authority from an insurer to a binder holder (UMA or non-mandated intermediary) to perform one or more regulated binder functions. Governed by sections 48A/49A of the Insurance Acts and the Insurance Regulations Parts 5 & 6 (2017).",
+  "description": "A binder agreement granting delegated authority from an insurer to a binder holder (non-mandated intermediary, underwriting manager, or administrative FSP per Insurance Regs Reg 6.2(1)) to perform one or more regulated binder functions. Governed by Insurance Act 18 of 2017 ss.48A/49A read with Part 6 of the Long-Term Insurance Regulations (GN R1492 as amended by GN R1437, GG 41334, 15 December 2017) and the Short-Term Insurance Regulations (GN R1493 as amended by GN R1438); remuneration caps in Part 3C Regs 3.19–3.22. Phase 0 §10.1(c) retracted the earlier 'Parts 5 & 6 / GN R1256' phrasing.",
   "type": "object",
   "required": [
     "urn",
